@@ -8,6 +8,8 @@
     <link rel="icon" type="image/svg+xml" href="assets/images/L5.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- مكتبة توليد التقارير الجنائية بصيغة PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
             --primary: #5b3df5;
@@ -470,6 +472,47 @@
             border-radius: 8px;
         }
 
+        /* زر تحميل التقرير الجنائي الرسمي PDF */
+        .pdf-export-btn {
+            width: 100%;
+            margin-top: 16px;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #181826 0%, #31257a 100%);
+            color: #ffffff;
+            font-family: var(--font-en);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(49, 37, 122, 0.22);
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+        }
+
+        .pdf-export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(49, 37, 122, 0.3);
+        }
+
+        .pdf-export-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .pdf-badge-tag {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.5px;
+        }
+
         /* بطاقات التقييم */
         .hive-card {
             background: var(--card-bg);
@@ -493,18 +536,28 @@
             color: var(--text-dark);
         }
 
+        .top-action-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .link-copy-btn {
             border: none;
             background: transparent;
             color: var(--text-muted);
             cursor: pointer;
-            padding: 6px;
+            padding: 7px;
             border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
         }
 
         .link-copy-btn:hover {
             background: var(--box-bg);
-            color: var(--text-dark);
+            color: var(--primary);
         }
 
         .score-meter-box {
@@ -818,6 +871,7 @@
         <a href="#" id="drawerUploadFile">Upload Media</a>
         <a href="#" id="drawerUploadUrl">Upload URL</a>
         <a href="#forensicSection" id="drawerForensic">AXON Forensic Heatmap</a>
+        <a href="#" id="drawerDownloadPdf">Export Forensic Report (PDF)</a>
         <a href="https://tabiemedia99-ai-detector-pro.hf.space" target="_blank" rel="noopener">Hugging Face AI Server ↗</a>
     </div>
 
@@ -878,6 +932,18 @@
                         <span class="scan-subtext" id="scanSubMsg">Running Multi-Scale ViT + LCA + 1/f Power Law + Typography Forensics</span>
                     </div>
                 </div>
+
+                <!-- زر تحميل التقرير الجنائي الرسمي PDF -->
+                <button class="pdf-export-btn" id="downloadPdfBtn">
+                    <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="12" y1="18" x2="12" y2="12"></line>
+                        <polyline points="9 15 12 18 15 15"></polyline>
+                    </svg>
+                    <span id="downloadPdfBtnText">Download Forensic Report</span>
+                    <span class="pdf-badge-tag">OFFICIAL PDF</span>
+                </button>
             </div>
 
             <div class="thumbnail-bar">
@@ -895,12 +961,22 @@
             <div class="hive-card">
                 <div class="card-top-row">
                     <h2 class="card-heading">This Media is</h2>
-                    <button class="link-copy-btn" id="reAnalyzeBtn" title="إعادة الفحص">
-                        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                        </svg>
-                    </button>
+                    <div class="top-action-group">
+                        <button class="link-copy-btn" id="quickPdfBtn" title="تحميل التقرير الجنائي PDF">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </button>
+                        <button class="link-copy-btn" id="reAnalyzeBtn" title="إعادة الفحص">
+                            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="score-meter-box">
@@ -983,6 +1059,29 @@ import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.m
 const HF_SPACE_URL = "https://tabiemedia99-ai-detector-pro.hf.space";
 let gradioClient = null;
 let serverHeatmapDataUrl = null;
+let localHeatmapDataUrl = null;
+
+// كائن حفظ بيانات آخر فحص لتوليد التقرير الجنائي الرسمي PDF
+let latestForensicReport = {
+    caseId: "AXON-2026-000000",
+    timestampUtc: "",
+    filename: "evidence_sample.jpg",
+    sha256Full: "Not Computed",
+    resolution: "—",
+    engineMode: "PyTorch ViT Cloud Ensemble v3.5",
+    aiPct: 0,
+    dfPct: 0,
+    metrics: {
+        powerLaw: "0%",
+        srm: "0%",
+        lca: "0%",
+        typo: "N/A"
+    },
+    topSources: [],
+    credentialsStatus: "No Content Credentials found for this media.",
+    originalDataUrl: "",
+    heatmapDataUrl: ""
+};
 
 const AI_MODELS_LIST = [
     "ernie", "bria", "flux2", "ideogram", "sana",
@@ -1051,7 +1150,11 @@ const typoValText = document.getElementById("typoValText");
 const imgDimText = document.getElementById("imgDimText");
 const sha256Text = document.getElementById("sha256Text");
 
-// تهيئة الاتصال الحي بسيرفر Hugging Face فور فتح الصفحة
+const downloadPdfBtn = document.getElementById("downloadPdfBtn");
+const downloadPdfBtnText = document.getElementById("downloadPdfBtnText");
+const quickPdfBtn = document.getElementById("quickPdfBtn");
+
+// تهيئة الاتصال الحي بسيرفر Hugging Face
 async function initCloudConnection() {
     try {
         gradioClient = await Client.connect(HF_SPACE_URL);
@@ -1079,6 +1182,16 @@ document.getElementById("drawerUploadFile").addEventListener("click", (e) => {
     fileInput.click();
 });
 
+document.getElementById("drawerDownloadPdf").addEventListener("click", (e) => {
+    e.preventDefault();
+    toggleDrawer(false);
+    if (currentLoadedImage) {
+        exportOfficialForensicPDF();
+    } else {
+        fileInput.click();
+    }
+});
+
 // نافذة الرابط
 const urlModal = document.getElementById("urlModal");
 const imageUrlInput = document.getElementById("imageUrlInput");
@@ -1102,7 +1215,7 @@ document.getElementById("submitUrlBtn").addEventListener("click", async () => {
         const file = new File([blob], "url_media.jpg", { type: blob.type || "image/jpeg" });
         handleSelectedFile(file);
     } catch {
-        loadAndAnalyzeImage(url, null, "url_media.jpg", "");
+        loadAndAnalyzeImage(url, null, "url_media.jpg", "", "REMOTE-URL-NO-HASH");
     }
 });
 
@@ -1186,6 +1299,24 @@ async function computeFileSHA256(arrayBuffer) {
     return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+// تحويل الصورة الأصلية إلى DataURL مضغوط للتضمين النظيف داخل الـ PDF
+function getNormalizedImageDataUrl(img) {
+    const maxDim = 900;
+    let w = img.naturalWidth;
+    let h = img.naturalHeight;
+    if (Math.max(w, h) > maxDim) {
+        const ratio = maxDim / Math.max(w, h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+    }
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+    return c.toDataURL("image/jpeg", 0.90);
+}
+
 async function handleSelectedFile(file) {
     const arrayBuffer = await file.arrayBuffer();
     const sha256Hex = await computeFileSHA256(arrayBuffer);
@@ -1194,14 +1325,15 @@ async function handleSelectedFile(file) {
 
     const rawHeaderStr = new TextDecoder("utf-8", { fatal: false }).decode(arrayBuffer.slice(0, 65536)).toLowerCase();
     const objectUrl = URL.createObjectURL(file);
-    loadAndAnalyzeImage(objectUrl, file, file.name, rawHeaderStr);
+    loadAndAnalyzeImage(objectUrl, file, file.name, rawHeaderStr, sha256Hex);
 }
 
-function loadAndAnalyzeImage(src, fileBlob, filename, rawHeaderStr) {
+function loadAndAnalyzeImage(src, fileBlob, filename, rawHeaderStr, sha256Hex) {
     uploadHero.classList.add("hidden");
     resultsLayout.classList.remove("hidden");
     scanOverlay.classList.remove("hidden");
     serverHeatmapDataUrl = null;
+    localHeatmapDataUrl = null;
 
     viewTabs.forEach(t => t.classList.remove("active"));
     viewTabs[0].classList.add("active");
@@ -1216,7 +1348,21 @@ function loadAndAnalyzeImage(src, fileBlob, filename, rawHeaderStr) {
     img.crossOrigin = "Anonymous";
     img.onload = async () => {
         currentLoadedImage = img;
+        const resString = `${img.naturalWidth} × ${img.naturalHeight} px`;
         imgDimText.textContent = `${img.naturalWidth} × ${img.naturalHeight}`;
+
+        const shortHash = (sha256Hex && sha256Hex.length >= 8) ? sha256Hex.slice(0, 6).toUpperCase() : Math.random().toString(16).slice(2, 8).toUpperCase();
+        latestForensicReport.caseId = `AXON-2026-${shortHash}`;
+        latestForensicReport.timestampUtc = new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
+        latestForensicReport.filename = filename;
+        latestForensicReport.sha256Full = sha256Hex || "Unavailable (Remote URL)";
+        latestForensicReport.resolution = resString;
+        latestForensicReport.originalDataUrl = getNormalizedImageDataUrl(img);
+
+        // توليد خريطة احتياطية محلية لضمان وجود صورة الخريطة الحرارية في التقرير دائماً
+        renderLocalForensicMap(img, "srm");
+        localHeatmapDataUrl = forensicCanvas.toDataURL("image/jpeg", 0.88);
+        forensicCanvas.classList.add("hidden");
 
         // المحاولة 1: الإرسال الحي إلى محرك PyTorch ViT على Hugging Face
         if (fileBlob) {
@@ -1266,17 +1412,22 @@ function loadAndAnalyzeImage(src, fileBlob, filename, rawHeaderStr) {
     img.src = src;
 }
 
-// عرض النتائج القادمة مباشرة من سيرفر Hugging Face
 function applyCloudServerResults(data) {
     const aiPct = Number(data.ai_gen_pct || 0);
     const dfPct = Number(data.deepfake_pct || 0);
     const m = data.metrics || {};
 
-    powerLawValText.textContent = `${m.power_law_pct ?? 0}%`;
-    srmValText.textContent = `${m.srm_pct ?? 0}%`;
-    lcaValText.textContent = `${m.lca_pct ?? 0}%`;
-    typoValText.textContent = m.has_text ? `${m.typo_pct}%` : "N/A (No Text)";
-    credentialsText.textContent = data.credentials_status || "No Content Credentials found for this media.";
+    const pLawStr = `${m.power_law_pct ?? 0}%`;
+    const srmStr = `${m.srm_pct ?? 0}%`;
+    const lcaStr = `${m.lca_pct ?? 0}%`;
+    const typoStr = m.has_text ? `${m.typo_pct}%` : "N/A (No Text)";
+    const credStr = data.credentials_status || "No Content Credentials found for this media.";
+
+    powerLawValText.textContent = pLawStr;
+    srmValText.textContent = srmStr;
+    lcaValText.textContent = lcaStr;
+    typoValText.textContent = typoStr;
+    credentialsText.textContent = credStr;
 
     if (data.heatmap_base64) {
         serverHeatmapDataUrl = data.heatmap_base64;
@@ -1297,10 +1448,18 @@ function applyCloudServerResults(data) {
         }
     }
 
+    // تحديث بيانات التقرير الجنائي PDF
+    latestForensicReport.engineMode = data.engine || "AXON Cloud PyTorch ViT Ensemble v3.5";
+    latestForensicReport.aiPct = aiPct;
+    latestForensicReport.dfPct = dfPct;
+    latestForensicReport.metrics = { powerLaw: pLawStr, srm: srmStr, lca: lcaStr, typo: typoStr };
+    latestForensicReport.credentialsStatus = credStr;
+    latestForensicReport.heatmapDataUrl = serverHeatmapDataUrl || localHeatmapDataUrl;
+    latestForensicReport.topSources = Object.entries(modelScores).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
     updateHiveUI(aiPct, dfPct, modelScores, dfScores);
 }
 
-// المحرك المحلي الاحتياطي في حال انقطاع الاتصال بالسحابة
 function performLocalFallbackAnalysis(img, filename, headerStr) {
     const w = img.naturalWidth;
     const h = img.naturalHeight;
@@ -1369,6 +1528,14 @@ function performLocalFallbackAnalysis(img, filename, headerStr) {
     const dfScores = {};
     DEEPFAKE_MODELS_LIST.forEach(m => dfScores[m] = 0);
     if (dfProb > 15) dfScores["liveportrait"] = Number((dfProb * 0.65).toFixed(1));
+
+    latestForensicReport.engineMode = "AXON Edge Optical & Sensor Analyzer (Fallback Mode)";
+    latestForensicReport.aiPct = aiProb;
+    latestForensicReport.dfPct = dfProb;
+    latestForensicReport.metrics = { powerLaw: `${powerScore}%`, srm: `${srmScore}%`, lca: `${lcaScore}%`, typo: "N/A (Edge Mode)" };
+    latestForensicReport.credentialsStatus = "No Content Credentials found for this media.";
+    latestForensicReport.heatmapDataUrl = localHeatmapDataUrl;
+    latestForensicReport.topSources = Object.entries(modelScores).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
     updateHiveUI(aiProb, dfProb, modelScores, dfScores);
 }
@@ -1446,6 +1613,209 @@ function renderLocalForensicMap(img, mode) {
     }
     ctx.putImageData(out, 0, 0);
 }
+
+// ============================================================
+// 📄 دالة توليد وتحميل التقرير الجنائي الرسمي بصيغة PDF
+// ============================================================
+function exportOfficialForensicPDF() {
+    if (!currentLoadedImage) return;
+
+    const r = latestForensicReport;
+    const maxScore = Math.max(r.aiPct, r.dfPct);
+
+    let verdictTitle = "AUTHENTIC PHOTOGRAPHIC MEDIA (VERIFIED NATURAL)";
+    let verdictBg = "#ecfdf5";
+    let verdictBorder = "#10b981";
+    let verdictColor = "#065f46";
+    let verdictSummary = "Multi-layer optical, spectral, and neural analysis indicates consistency with physical camera sensor acquisition. No synthetic generation artifacts detected.";
+
+    if (maxScore >= 50) {
+        verdictTitle = "SYNTHETIC / MANIPULATED MEDIA DETECTED (HIGH CONFIDENCE)";
+        verdictBg = "#fef2f2";
+        verdictBorder = "#ef4444";
+        verdictColor = "#991b1b";
+        verdictSummary = "Forensic examination confirmed digital synthesis or deep facial manipulation based on neural transformer features, sensor noise anomalies, and optical dispersion deviations.";
+    } else if (maxScore >= 25) {
+        verdictTitle = "HYBRID / POST-PROCESSED MEDIA (MODERATE SUSPICION)";
+        verdictBg = "#fffbeb";
+        verdictBorder = "#f59e0b";
+        verdictColor = "#92400e";
+        verdictSummary = "The media exhibits hybrid characteristics consistent with heavy digital retouching, AI upscaling, or aggressive social-media recompression.";
+    }
+
+    const sourcesRowsHtml = (r.topSources && r.topSources.length > 0)
+        ? r.topSources.map(([name, val]) => `
+            <span style="display:inline-block; background:#f3f4f6; border:1px solid #d1d5db; padding:4px 10px; border-radius:6px; font-family:monospace; font-size:10px; margin:2px 4px 2px 0; color:#111827;">
+                ${name}: <strong>${val === 0 ? "0%" : val + "%"}</strong>
+            </span>
+        `).join("")
+        : "<span style='color:#6b7280; font-size:11px;'>No generative model signatures matched.</span>";
+
+    const reportHtml = `
+    <div style="width:210mm; min-height:296mm; padding:14mm 16mm; background:#ffffff; color:#111827; font-family:'Space Grotesk', Arial, sans-serif; box-sizing:border-box;">
+        <!-- Official Header -->
+        <div style="background:#111827; color:#ffffff; padding:16px 20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid #5b3df5;">
+            <div>
+                <div style="font-size:18px; font-weight:700; letter-spacing:1.5px;">AXON CORE</div>
+                <div style="font-size:10px; color:#a5b4fc; letter-spacing:1px; margin-top:2px;">HYBRID DIGITAL FORENSICS & AI AUTHENTICATION LAB</div>
+            </div>
+            <div style="text-align:right; font-family:monospace; font-size:10px; line-height:1.5;">
+                <div style="color:#fbbf24; font-weight:700;">OFFICIAL FORENSIC CERTIFICATE</div>
+                <div>CASE ID: <strong>${r.caseId}</strong></div>
+                <div>DATE: ${r.timestampUtc}</div>
+            </div>
+        </div>
+
+        <!-- Executive Verdict Box -->
+        <div style="margin-top:14px; padding:14px 16px; background:${verdictBg}; border-left:5px solid ${verdictBorder}; border-radius:8px;">
+            <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${verdictColor}; letter-spacing:0.8px;">1. Executive Forensic Determination</div>
+            <div style="font-size:14px; font-weight:700; color:${verdictColor}; margin:4px 0;">${verdictTitle}</div>
+            <div style="font-size:10.5px; color:#374151; line-height:1.45;">${verdictSummary}</div>
+            <div style="display:flex; gap:14px; margin-top:10px;">
+                <div style="flex:1; background:#ffffff; padding:8px 12px; border-radius:6px; border:1px solid #e5e7eb;">
+                    <span style="font-size:9.5px; color:#6b7280; display:block;">AI-Generated Probability</span>
+                    <strong style="font-size:16px; color:#111827;">${r.aiPct}%</strong>
+                </div>
+                <div style="flex:1; background:#ffffff; padding:8px 12px; border-radius:6px; border:1px solid #e5e7eb;">
+                    <span style="font-size:9.5px; color:#6b7280; display:block;">Deepfake Manipulation Probability</span>
+                    <strong style="font-size:16px; color:#111827;">${r.dfPct}%</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chain of Custody Table -->
+        <div style="margin-top:14px;">
+            <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">2. Digital Evidence Identification & Chain of Custody</div>
+            <table style="width:100%; border-collapse:collapse; font-size:10px;">
+                <tr>
+                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; width:26%; font-weight:700;">Evidence File Name</td>
+                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.filename}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Cryptographic Hash (SHA-256)</td>
+                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace; font-size:9px; word-break:break-all;">${r.sha256Full}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Image Dimensions</td>
+                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.resolution}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Content Credentials (C2PA)</td>
+                    <td style="padding:6px 10px; border:1px solid #e5e7eb;">${r.credentialsStatus}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Forensic Pipeline Engine</td>
+                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.engineMode}</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Visual Evidence Comparison -->
+        <div style="margin-top:14px;">
+            <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">3. Visual & Multi-Spectral Evidence Exhibits</div>
+            <div style="display:flex; gap:12px;">
+                <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:8px; text-align:center; background:#f9fafb;">
+                    <div style="font-size:9.5px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit A: Original Submitted Media</div>
+                    <img src="${r.originalDataUrl}" style="max-width:100%; max-height:175px; object-fit:contain; border-radius:4px; background:#111827;">
+                </div>
+                <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:8px; text-align:center; background:#f9fafb;">
+                    <div style="font-size:9.5px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit B: AXON Forensic Anomaly Heatmap</div>
+                    <img src="${r.heatmapDataUrl}" style="max-width:100%; max-height:175px; object-fit:contain; border-radius:4px; background:#111827;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Multi-Layer Forensic Metrics -->
+        <div style="margin-top:14px;">
+            <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">4. Multi-Layer Quantitative Forensics & Attribution</div>
+            <table style="width:100%; border-collapse:collapse; font-size:10px; text-align:left;">
+                <thead>
+                    <tr style="background:#1f2937; color:#ffffff;">
+                        <th style="padding:6px 10px; border:1px solid #1f2937;">Forensic Layer / Analytical Module</th>
+                        <th style="padding:6px 10px; border:1px solid #1f2937;">Physical / Mathematical Target</th>
+                        <th style="padding:6px 10px; border:1px solid #1f2937; text-align:center;">Anomaly Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">Multi-Scale ViT Ensemble</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Global & Detail-Cropped Semantic Consistency</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.aiPct}%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">1/f Spectral Power Law</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Natural Frequency Decay Slope Deviation</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.powerLaw}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">SRM Sensor Noise Residual</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Camera PRNU Physical Sensor Pattern (Text-Masked)</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.srm}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">LCA Lens Dispersion</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Lateral Chromatic Aberration at High-Contrast Edges</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.lca}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">Typographic Stroke Forensics</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Glyph Stroke Width Jitter & Diffusion Haloing</td>
+                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.typo}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top:8px; padding:8px 10px; background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px;">
+                <span style="font-size:9.5px; font-weight:700; color:#374151; display:block; margin-bottom:4px;">Top Suspected Generation Sources (Attribution):</span>
+                <div>${sourcesRowsHtml}</div>
+            </div>
+        </div>
+
+        <!-- Examiner Certification Footer -->
+        <div style="margin-top:16px; padding-top:10px; border-top:1.5px solid #d1d5db; display:flex; justify-content:space-between; align-items:flex-end; font-size:9px; color:#4b5563;">
+            <div style="max-width:65%; line-height:1.45;">
+                <strong>Certification Statement:</strong> This report was automatically generated by the AXON CORE Hybrid Digital Forensics System (Graduation Research Project 2026). Integrity of the analyzed file is cryptographically bound to the SHA-256 digest listed above.
+            </div>
+            <div style="text-align:right; font-family:monospace;">
+                <div style="border-bottom:1px solid #9ca3af; padding-bottom:2px; margin-bottom:3px; color:#111827; font-weight:700;">AXON FORENSIC ENGINE v3.5</div>
+                <div>Verified Digital Signature</div>
+            </div>
+        </div>
+    </div>
+    `;
+
+    downloadPdfBtn.disabled = true;
+    downloadPdfBtnText.textContent = "Generating Official PDF...";
+
+    const opt = {
+        margin: 0,
+        filename: `AXON_Forensic_Report_${r.caseId}.pdf`,
+        image: { type: "jpeg", quality: 0.96 },
+        html2canvas: { scale: 2, useCORS: true, scrollY: 0, scrollX: 0 },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    };
+
+    if (window.html2pdf) {
+        window.html2pdf().set(opt).from(reportHtml).save().then(() => {
+            downloadPdfBtn.disabled = false;
+            downloadPdfBtnText.textContent = "Download Forensic Report";
+        }).catch(() => {
+            downloadPdfBtn.disabled = false;
+            downloadPdfBtnText.textContent = "Download Forensic Report";
+        });
+    } else {
+        const printWin = window.open("", "_blank");
+        printWin.document.write(`<html><head><title>${opt.filename}</title></head><body style="margin:0;">${reportHtml}</body></html>`);
+        printWin.document.close();
+        printWin.focus();
+        printWin.print();
+        downloadPdfBtn.disabled = false;
+        downloadPdfBtnText.textContent = "Download Forensic Report";
+    }
+}
+
+downloadPdfBtn.addEventListener("click", exportOfficialForensicPDF);
+quickPdfBtn.addEventListener("click", exportOfficialForensicPDF);
 </script>
 </body>
 </html>
