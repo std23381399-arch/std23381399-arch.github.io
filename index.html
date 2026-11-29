@@ -37,19 +37,16 @@
         }
 
         body {
-            font-family: var(--font-en), var(--font-ar);
-            background-color: var(--bg-navy);
-            background-image:
-                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 45%),
-                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-            color: var(--text-primary);
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
+    font-family: var(--font-en), var(--font-ar);
+    background-color: #06091b;
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 105%, rgba(37, 99, 235, 0.10), transparent),
+        linear-gradient(180deg, #06091b 0%, #090e2b 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
         .hidden { display: none !important; }
 
         /* ================= الشريط العلوي ================= */
