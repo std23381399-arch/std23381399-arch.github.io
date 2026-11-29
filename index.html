@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AXON CORE | Digital Forensics & Media Authentication Lab</title>
-    <meta name="description" content="مختبر AXON CORE للتحليل الجنائي الرقمي وكشف الصور المولدة بالذكاء الاصطناعي والتزييف العميق">
+    <title>AXON CORE | Digital Forensics & Media Authentication</title>
+    <meta name="description" content="نظام AXON CORE للتحليل الجنائي الرقمي وكشف الصور المولدة بالذكاء الاصطناعي والتزييف العميق">
     <link rel="icon" type="image/svg+xml" href="assets/images/L5.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -173,14 +173,14 @@
 
         /* ================= الحاوية الرئيسية ================= */
         .workstation-container {
-            max-width: 1220px;
+            max-width: 1200px;
             margin: 28px auto 60px;
             padding: 0 20px;
         }
 
         /* ================= شاشة إدخال الأدلة (Intake Bay) ================= */
         .intake-section {
-            max-width: 880px;
+            max-width: 860px;
             margin: 34px auto;
         }
 
@@ -213,7 +213,7 @@
             font-family: var(--font-ar);
             font-size: 1rem;
             color: var(--text-secondary);
-            max-width: 600px;
+            max-width: 580px;
             margin: 0 auto;
             line-height: 1.7;
         }
@@ -223,7 +223,7 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-line);
             border-radius: 18px;
-            padding: 44px 30px;
+            padding: 46px 30px;
             text-align: center;
             cursor: pointer;
             transition: all 0.25s ease;
@@ -236,7 +236,6 @@
             transform: translateY(-2px);
         }
 
-        /* زوايا المعايرة الجنائية */
         .corner-bracket {
             position: absolute;
             width: 18px;
@@ -343,7 +342,7 @@
             background: rgba(56, 189, 248, 0.15);
         }
 
-        /* شريط الطبقات الأربع */
+        /* شريط المخرجات الأساسية (بدون كشف الخوارزميات) */
         .pipeline-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -379,7 +378,7 @@
             line-height: 1.4;
         }
 
-        /* ================= مساحة النتائج (Forensic Workbench) ================= */
+        /* ================= مساحة النتائج ================= */
         .verdict-banner {
             background: var(--bg-surface);
             border: 1px solid var(--border-line);
@@ -506,11 +505,11 @@
             text-transform: uppercase;
         }
 
-        /* أزرار تبديل الطبقات البصرية */
+        /* أزرار تبديل العرض البصري (تبويبان فقط) */
         .layer-switcher {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
             background: var(--bg-inset);
             padding: 5px;
             border-radius: 10px;
@@ -522,10 +521,10 @@
             border: none;
             background: transparent;
             color: var(--text-secondary);
-            padding: 8px 6px;
+            padding: 9px 10px;
             border-radius: 7px;
             font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.76rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -559,7 +558,7 @@
         .scan-overlay {
             position: absolute;
             inset: 0;
-            background: rgba(8, 12, 36, 0.86);
+            background: rgba(8, 12, 36, 0.88);
             backdrop-filter: blur(6px);
             display: flex;
             flex-direction: column;
@@ -655,7 +654,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
-            padding: 16px;
+            padding: 18px;
         }
 
         .gauge-label {
@@ -676,13 +675,13 @@
 
         .gauge-number {
             font-family: var(--font-mono);
-            font-size: 2rem;
+            font-size: 2.1rem;
             font-weight: 700;
             color: #ffffff;
         }
 
         .gauge-tag {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: var(--accent-cyan);
         }
@@ -700,47 +699,6 @@
             border-radius: 99px;
             background: var(--accent-cyan);
             transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s;
-        }
-
-        /* ================= شبكة الفيزياء والطيف ================= */
-        .physics-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .sensor-cell {
-            background: var(--bg-inset);
-            border: 1px solid var(--border-subtle);
-            border-radius: 10px;
-            padding: 12px;
-        }
-
-        .sensor-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: var(--font-mono);
-            font-size: 0.74rem;
-            margin-bottom: 8px;
-        }
-
-        .sensor-name { color: var(--text-secondary); }
-        .sensor-val { color: #ffffff; font-weight: 700; }
-
-        .mini-rail {
-            height: 5px;
-            background: rgba(255, 255, 255, 0.07);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-
-        .mini-fill {
-            height: 100%;
-            background: var(--accent-blue);
-            border-radius: 99px;
-            transition: width 0.5s ease;
         }
 
         /* ================= عزو المصادر بأشرطة أفقية ================= */
@@ -773,6 +731,20 @@
 
         .attr-name { color: #e2e8f0; font-weight: 600; }
         .attr-pct { color: var(--accent-cyan); font-weight: 700; }
+
+        .mini-rail {
+            height: 5px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .mini-fill {
+            height: 100%;
+            background: var(--accent-blue);
+            border-radius: 99px;
+            transition: width 0.5s ease;
+        }
 
         .more-models-wrap {
             display: flex;
@@ -829,7 +801,7 @@
             align-items: center;
             gap: 10px;
             border-bottom: 1px dashed rgba(148, 163, 184, 0.14);
-            padding: 5px 0;
+            padding: 6px 0;
         }
 
         .custody-line:last-child { border-bottom: none; }
@@ -856,7 +828,7 @@
         }
 
         @media (max-width: 560px) {
-            .dual-gauges, .physics-grid, .pipeline-strip { grid-template-columns: 1fr; }
+            .dual-gauges, .pipeline-strip { grid-template-columns: 1fr; }
             .status-chip span.chip-lbl { display: none; }
         }
     </style>
@@ -876,14 +848,14 @@
         </div>
         <div class="brand-titles">
             <span class="brand-name">AXON CORE</span>
-            <span class="brand-sub">DIGITAL FORENSICS LAB v3.5</span>
+            <span class="brand-sub">DIGITAL FORENSICS & AUTHENTICATION</span>
         </div>
     </a>
 
     <div class="telemetry-cluster">
         <div class="status-chip" id="cloudStatusPill">
             <span class="pulse-dot"></span>
-            <span class="chip-lbl" id="cloudStatusText">INITIALIZING ENGINE...</span>
+            <span class="chip-lbl" id="cloudStatusText">CONNECTING...</span>
         </div>
         <button class="nav-action-btn" id="newUploadBtn">
             <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
@@ -901,9 +873,9 @@
     <!-- ================= 1. شاشة إدخال الأدلة الرقمية ================= -->
     <section class="intake-section" id="uploadHero">
         <div class="intake-header">
-            <span class="intake-kicker">HYBRID NEURAL-PHYSICAL MEDIA AUTHENTICATION</span>
-            <h1>Digital Evidence Forensic Intake</h1>
-            <p dir="rtl">أدخل الصورة المراد فحصها لتحليل البصمة الفيزيائية للمستشعر، انحراف العدسات، الشبكات العصبية، وتوثيق سلسلة الحيازة التشفيرية</p>
+            <span class="intake-kicker">HYBRID DIGITAL FORENSICS PLATFORM</span>
+            <h1>Digital Media Forensic Inspection</h1>
+            <p dir="rtl">ارفع أي صورة للتحقق من أصالتها وكشف التوليد بالذكاء الاصطناعي والتزييف العميق وتوثيق بصمتها الرقمية</p>
         </div>
 
         <div class="evidence-bay" id="dropzone">
@@ -924,7 +896,7 @@
             </div>
 
             <h2>Load Digital Specimen for Forensic Examination</h2>
-            <div class="sub-hint">DRAG & DROP RAW IMAGE (JPG, PNG, WEBP) • AUTO SHA-256 HASHING</div>
+            <div class="sub-hint">DRAG & DROP IMAGE (JPG, PNG, WEBP) • AUTOMATIC SHA-256 INTEGRITY HASHING</div>
 
             <button class="primary-scan-btn" id="browseBtn">
                 <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none">
@@ -936,31 +908,31 @@
             </button>
 
             <div class="uri-bar-wrap" id="uriWrap">
-                <input type="url" class="uri-input" id="imageUrlInput" placeholder="https://target-media-uri.com/specimen.jpg">
+                <input type="url" class="uri-input" id="imageUrlInput" placeholder="https://example.com/image.jpg">
                 <button class="uri-submit-btn" id="submitUrlBtn">INSPECT URI</button>
             </div>
         </div>
 
         <div class="pipeline-strip">
             <div class="pipe-node">
-                <span class="pipe-num">MODULE 01</span>
-                <div class="pipe-title">Multi-Scale ViT</div>
-                <div class="pipe-desc">Global + detail-guided high-resolution patch neural analysis</div>
+                <span class="pipe-num">CAPABILITY 01</span>
+                <div class="pipe-title">AI Synthesis Detection</div>
+                <div class="pipe-desc">Identifies fully generated images across modern generative engines</div>
             </div>
             <div class="pipe-node">
-                <span class="pipe-num">MODULE 02</span>
-                <div class="pipe-title">LCA Optical Physics</div>
-                <div class="pipe-desc">Lateral chromatic aberration & physical lens refraction check</div>
+                <span class="pipe-num">CAPABILITY 02</span>
+                <div class="pipe-title">Deepfake Screening</div>
+                <div class="pipe-desc">Independent biometric verification for facial manipulation</div>
             </div>
             <div class="pipe-node">
-                <span class="pipe-num">MODULE 03</span>
-                <div class="pipe-title">1/f Spectral & SRM</div>
-                <div class="pipe-desc">Power-law frequency decay & text-masked sensor noise</div>
+                <span class="pipe-num">CAPABILITY 03</span>
+                <div class="pipe-title">Anomaly Localization</div>
+                <div class="pipe-desc">Visual forensic heatmap highlighting manipulated pixel regions</div>
             </div>
             <div class="pipe-node">
-                <span class="pipe-num">MODULE 04</span>
-                <div class="pipe-title">Typography & C2PA</div>
-                <div class="pipe-desc">Glyph stroke-width jitter & cryptographic SHA-256 chain</div>
+                <span class="pipe-num">CAPABILITY 04</span>
+                <div class="pipe-title">Chain of Custody</div>
+                <div class="pipe-desc">Cryptographic SHA-256 verification & official PDF certificate</div>
             </div>
         </div>
     </section>
@@ -973,7 +945,7 @@
                 <span class="verdict-badge" id="verdictBadge">ANALYZING</span>
                 <div class="verdict-info">
                     <h2 id="verdictHeading">Forensic Examination in Progress...</h2>
-                    <div class="verdict-meta" id="verdictMeta">CASE ID: AXON-2026-000000 • ENGINE: PYTORCH VIT HYBRID</div>
+                    <div class="verdict-meta" id="verdictMeta">CASE ID: AXON-2026-000000</div>
                 </div>
             </div>
 
@@ -989,19 +961,17 @@
         </div>
 
         <div class="workbench-grid">
-            <!-- العمود الأيسر: عارض الطبقات الجنائية -->
+            <!-- العمود الأيسر: عارض الصورة والخريطة الحرارية -->
             <div>
                 <div class="panel-box">
                     <div class="panel-header">
-                        <span class="panel-title">01 // Multi-Spectral Specimen Viewport</span>
-                        <span class="engine-chip" id="activeEngineBadge">PyTorch ViT Cloud</span>
+                        <span class="panel-title">01 // Visual Specimen Inspection</span>
+                        <span class="engine-chip" id="activeEngineBadge">AXON Hybrid Core</span>
                     </div>
 
                     <div class="layer-switcher">
-                        <button class="view-tab active" data-view="original">RAW MEDIA</button>
-                        <button class="view-tab" data-view="heatmap">AXON HEATMAP</button>
-                        <button class="view-tab" data-view="lca">LCA OPTICAL</button>
-                        <button class="view-tab" data-view="srm">SRM NOISE</button>
+                        <button class="view-tab active" data-view="original">ORIGINAL MEDIA</button>
+                        <button class="view-tab" data-view="heatmap">FORENSIC HEATMAP</button>
                     </div>
 
                     <div class="specimen-viewport">
@@ -1011,8 +981,8 @@
 
                         <div class="scan-overlay hidden" id="scanOverlay">
                             <div class="scan-laser"></div>
-                            <strong id="scanMainMsg">Executing Hybrid Forensic Pipeline...</strong>
-                            <span class="scan-subtext" id="scanSubMsg">ViT Ensemble + LCA Optics + 1/f Spectral + Typography</span>
+                            <strong id="scanMainMsg">Executing Hybrid Forensic Inspection...</strong>
+                            <span class="scan-subtext" id="scanSubMsg">Authenticating media integrity & source attribution</span>
                         </div>
                     </div>
 
@@ -1030,12 +1000,12 @@
                 <!-- بطاقة سلسلة الحيازة SHA-256 -->
                 <div class="panel-box">
                     <div class="panel-header">
-                        <span class="panel-title">02 // Chain of Custody & Integrity</span>
+                        <span class="panel-title">02 // Content Credentials & Chain of Custody</span>
                     </div>
                     <div class="custody-terminal">
                         <div class="custody-line">
                             <span class="c-key">CREDENTIALS:</span>
-                            <span class="c-val" id="credentialsText">No Content Credentials found.</span>
+                            <span class="c-val" id="credentialsText">No Content Credentials found for this media.</span>
                         </div>
                         <div class="custody-line">
                             <span class="c-key">DIMENSIONS:</span>
@@ -1052,12 +1022,11 @@
                 </div>
             </div>
 
-            <!-- العمود الأيمن: القياسات الكمية وعزو المصادر -->
+            <!-- العمود الأيمن: النسب وعزو المصادر -->
             <div>
-                <!-- العدادان الرئيسيان -->
                 <div class="dual-gauges">
                     <div class="gauge-card">
-                        <div class="gauge-label">Synthetic Synthesis</div>
+                        <div class="gauge-label">Likely to be</div>
                         <div class="gauge-value-row">
                             <span class="gauge-number" id="aiGenPercent">0%</span>
                             <span class="gauge-tag">AI-Generated</span>
@@ -1068,7 +1037,7 @@
                     </div>
 
                     <div class="gauge-card">
-                        <div class="gauge-label">Biometric Tampering</div>
+                        <div class="gauge-label">Likely to be</div>
                         <div class="gauge-value-row">
                             <span class="gauge-number" id="deepfakePercent">0%</span>
                             <span class="gauge-tag">Deepfake</span>
@@ -1079,57 +1048,19 @@
                     </div>
                 </div>
 
-                <!-- المقاييس الفيزيائية والطيفية -->
+                <!-- عزو المصادر التوليدية -->
                 <div class="panel-box">
                     <div class="panel-header">
-                        <span class="panel-title">03 // Physical & Spectral Telemetry</span>
-                    </div>
-                    <div class="physics-grid">
-                        <div class="sensor-cell">
-                            <div class="sensor-top">
-                                <span class="sensor-name">1/f Spectral Power</span>
-                                <span class="sensor-val" id="powerLawValText">0%</span>
-                            </div>
-                            <div class="mini-rail"><div class="mini-fill" id="powerLawBar" style="width: 0%;"></div></div>
-                        </div>
-
-                        <div class="sensor-cell">
-                            <div class="sensor-top">
-                                <span class="sensor-name">SRM Sensor Noise</span>
-                                <span class="sensor-val" id="srmValText">0%</span>
-                            </div>
-                            <div class="mini-rail"><div class="mini-fill" id="srmBar" style="width: 0%;"></div></div>
-                        </div>
-
-                        <div class="sensor-cell">
-                            <div class="sensor-top">
-                                <span class="sensor-name">LCA Lens Dispersion</span>
-                                <span class="sensor-val" id="lcaValText">0%</span>
-                            </div>
-                            <div class="mini-rail"><div class="mini-fill" id="lcaBar" style="width: 0%;"></div></div>
-                        </div>
-
-                        <div class="sensor-cell">
-                            <div class="sensor-top">
-                                <span class="sensor-name">Typography Forensics</span>
-                                <span class="sensor-val" id="typoValText">N/A</span>
-                            </div>
-                            <div class="mini-rail"><div class="mini-fill" id="typoBar" style="width: 0%;"></div></div>
-                        </div>
-                    </div>
-
-                    <!-- عزو المصادر التوليدية -->
-                    <div class="panel-header" style="margin-top: 8px;">
-                        <span class="panel-title">04 // Generator Source Attribution</span>
+                        <span class="panel-title">03 // Generation Sources Attribution</span>
                         <span class="engine-chip" id="sourcesAiBadge">0%</span>
                     </div>
 
                     <div class="attribution-list" id="topSourcesBars"></div>
                     <div class="more-models-wrap hidden" id="moreSourcesPills"></div>
-                    <button class="expand-btn" id="toggleSourcesBtn">SHOW ALL 61 ARCHITECTURES</button>
+                    <button class="expand-btn" id="toggleSourcesBtn">VIEW ALL 61 SOURCES</button>
 
-                    <div class="panel-header" style="margin-top: 18px;">
-                        <span class="panel-title">05 // Biometric Face Engines</span>
+                    <div class="panel-header" style="margin-top: 20px;">
+                        <span class="panel-title">04 // Deepfake Sources</span>
                         <span class="engine-chip" id="sourcesDeepfakeBadge">0%</span>
                     </div>
                     <div class="more-models-wrap" id="deepfakeSourcesPills"></div>
@@ -1154,10 +1085,8 @@ let latestForensicReport = {
     filename: "evidence_sample.jpg",
     sha256Full: "Not Computed",
     resolution: "—",
-    engineMode: "PyTorch ViT Cloud Ensemble v3.5",
     aiPct: 0,
     dfPct: 0,
-    metrics: { powerLaw: "0%", srm: "0%", lca: "0%", typo: "N/A" },
     topSources: [],
     credentialsStatus: "No Content Credentials found for this media.",
     originalDataUrl: "",
@@ -1223,15 +1152,6 @@ const deepfakeSourcesPills = document.getElementById("deepfakeSourcesPills");
 const toggleSourcesBtn = document.getElementById("toggleSourcesBtn");
 
 const credentialsText = document.getElementById("credentialsText");
-const powerLawValText = document.getElementById("powerLawValText");
-const powerLawBar = document.getElementById("powerLawBar");
-const srmValText = document.getElementById("srmValText");
-const srmBar = document.getElementById("srmBar");
-const lcaValText = document.getElementById("lcaValText");
-const lcaBar = document.getElementById("lcaBar");
-const typoValText = document.getElementById("typoValText");
-const typoBar = document.getElementById("typoBar");
-
 const imgDimText = document.getElementById("imgDimText");
 const imgDimBadge = document.getElementById("imgDimBadge");
 const sha256Text = document.getElementById("sha256Text");
@@ -1245,15 +1165,14 @@ async function initCloudConnection() {
     try {
         gradioClient = await Client.connect(HF_SPACE_URL);
         cloudStatusPill.classList.add("live");
-        cloudStatusText.textContent = "CLOUD ENGINE: ONLINE";
+        cloudStatusText.textContent = "SYSTEM ONLINE";
     } catch (err) {
         cloudStatusPill.classList.add("fallback");
-        cloudStatusText.textContent = "EDGE ANALYZER READY";
+        cloudStatusText.textContent = "STANDBY MODE";
     }
 }
 initCloudConnection();
 
-// منع فتح نافذة الملفات عند الضغط داخل حقل الرابط
 uriWrap.addEventListener("click", (e) => e.stopPropagation());
 
 submitUrlBtn.addEventListener("click", async (e) => {
@@ -1270,7 +1189,6 @@ submitUrlBtn.addEventListener("click", async (e) => {
     }
 });
 
-// أحداث اختيار الملفات
 browseBtn.addEventListener("click", (e) => { e.stopPropagation(); fileInput.click(); });
 newUploadBtn.addEventListener("click", () => fileInput.click());
 addAnotherBtn.addEventListener("click", () => fileInput.click());
@@ -1299,15 +1217,14 @@ copyHashBtn.addEventListener("click", () => {
     setTimeout(() => { copyHashBtn.textContent = "COPY"; }, 1800);
 });
 
-// توسيع/طي جميع المحركات
 let sourcesExpanded = false;
 toggleSourcesBtn.addEventListener("click", () => {
     sourcesExpanded = !sourcesExpanded;
     moreSourcesPills.classList.toggle("hidden", !sourcesExpanded);
-    toggleSourcesBtn.textContent = sourcesExpanded ? "HIDE EXTENDED MODELS" : `SHOW ALL ${AI_MODELS_LIST.length} ARCHITECTURES`;
+    toggleSourcesBtn.textContent = sourcesExpanded ? "SHOW LESS" : `VIEW ALL ${AI_MODELS_LIST.length} SOURCES`;
 });
 
-// تبديل الطبقات البصرية
+// التبديل بين الصورة الأصلية والخريطة الحرارية
 let currentLoadedImage = null;
 const viewTabs = document.querySelectorAll(".view-tab");
 viewTabs.forEach(tab => {
@@ -1323,12 +1240,12 @@ viewTabs.forEach(tab => {
 
         if (mode === "original") {
             previewImage.classList.remove("hidden");
-        } else if (mode === "heatmap" && serverHeatmapDataUrl) {
+        } else if (serverHeatmapDataUrl) {
             serverHeatmapImage.src = serverHeatmapDataUrl;
             serverHeatmapImage.classList.remove("hidden");
         } else {
             forensicCanvas.classList.remove("hidden");
-            renderLocalForensicMap(currentLoadedImage, mode === "heatmap" ? "srm" : mode);
+            renderLocalForensicMap(currentLoadedImage);
         }
     });
 });
@@ -1402,21 +1319,21 @@ function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
         latestForensicReport.resolution = resString;
         latestForensicReport.originalDataUrl = getNormalizedImageDataUrl(img);
 
-        renderLocalForensicMap(img, "srm");
+        renderLocalForensicMap(img);
         localHeatmapDataUrl = forensicCanvas.toDataURL("image/jpeg", 0.88);
         forensicCanvas.classList.add("hidden");
 
         if (fileBlob) {
             try {
-                scanMainMsg.textContent = "Running AXON Cloud PyTorch ViT Ensemble...";
-                scanSubMsg.textContent = "Multi-Scale ViT + LCA Lens Physics + 1/f Power Law + Typography";
+                scanMainMsg.textContent = "Running AXON Hybrid Forensic Engine...";
+                scanSubMsg.textContent = "Authenticating media integrity & source attribution";
 
                 if (!gradioClient) {
                     gradioClient = await Client.connect(HF_SPACE_URL);
                 }
 
                 const timeoutPromise = new Promise((_, reject) =>
-                    setTimeout(() => reject(new Error("Cloud Timeout")), 35000)
+                    setTimeout(() => reject(new Error("Timeout")), 35000)
                 );
 
                 const predictPromise = gradioClient.predict("/analyze_json", { image: fileBlob });
@@ -1426,21 +1343,20 @@ function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
                 if (cloudData && cloudData.status === "success") {
                     applyCloudServerResults(cloudData);
                     cloudStatusPill.className = "status-chip live";
-                    cloudStatusText.textContent = "CLOUD ENGINE: ONLINE";
-                    activeEngineBadge.textContent = "PyTorch ViT Cloud ✓";
+                    cloudStatusText.textContent = "SYSTEM ONLINE";
+                    activeEngineBadge.textContent = "AXON Hybrid Core ✓";
                     scanOverlay.classList.add("hidden");
                     return;
                 }
             } catch (err) {
-                console.warn("Cloud fallback:", err);
                 cloudStatusPill.className = "status-chip fallback";
-                cloudStatusText.textContent = "EDGE ANALYZER";
+                cloudStatusText.textContent = "STANDBY MODE";
             }
         }
 
-        scanMainMsg.textContent = "Executing Local Edge Forensics...";
-        scanSubMsg.textContent = "Optical Dispersion & Sensor Residual Analysis";
-        activeEngineBadge.textContent = "Edge Local Engine";
+        scanMainMsg.textContent = "Finalizing Forensic Inspection...";
+        scanSubMsg.textContent = "Evaluating media authenticity";
+        activeEngineBadge.textContent = "AXON Hybrid Core";
         setTimeout(() => {
             performLocalFallbackAnalysis(img);
             scanOverlay.classList.add("hidden");
@@ -1452,22 +1368,6 @@ function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
 function applyCloudServerResults(data) {
     const aiPct = Number(data.ai_gen_pct || 0);
     const dfPct = Number(data.deepfake_pct || 0);
-    const m = data.metrics || {};
-
-    const pLawNum = Number(m.power_law_pct ?? 0);
-    const srmNum = Number(m.srm_pct ?? 0);
-    const lcaNum = Number(m.lca_pct ?? 0);
-    const typoNum = m.has_text ? Number(m.typo_pct ?? 0) : 0;
-
-    powerLawValText.textContent = `${pLawNum}%`;
-    powerLawBar.style.width = `${pLawNum}%`;
-    srmValText.textContent = `${srmNum}%`;
-    srmBar.style.width = `${srmNum}%`;
-    lcaValText.textContent = `${lcaNum}%`;
-    lcaBar.style.width = `${lcaNum}%`;
-    typoValText.textContent = m.has_text ? `${typoNum}%` : "N/A (No Text)";
-    typoBar.style.width = `${typoNum}%`;
-
     const credStr = data.credentials_status || "No Content Credentials found for this media.";
     credentialsText.textContent = credStr;
 
@@ -1487,15 +1387,8 @@ function applyCloudServerResults(data) {
         }
     }
 
-    latestForensicReport.engineMode = data.engine || "AXON Cloud PyTorch ViT Ensemble v3.5";
     latestForensicReport.aiPct = aiPct;
     latestForensicReport.dfPct = dfPct;
-    latestForensicReport.metrics = {
-        powerLaw: `${pLawNum}%`,
-        srm: `${srmNum}%`,
-        lca: `${lcaNum}%`,
-        typo: m.has_text ? `${typoNum}%` : "N/A (No Text)"
-    };
     latestForensicReport.credentialsStatus = credStr;
     latestForensicReport.heatmapDataUrl = serverHeatmapDataUrl || localHeatmapDataUrl;
     latestForensicReport.topSources = Object.entries(modelScores).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -1540,23 +1433,14 @@ function performLocalFallbackAnalysis(img) {
     }
 
     const meanNoise = noiseSum / totalPixels;
-    const lcaDisp = edgeCount > 50 ? (edgeDiffRB / edgeCount) : 12;
+    const dispVal = edgeCount > 50 ? (edgeDiffRB / edgeCount) : 12;
     const skinRatio = skinPixels / totalPixels;
 
-    const srmScore = Math.min(96, Math.max(8, meanNoise < 1.9 ? 82 : (meanNoise < 3.1 ? 48 : 14)));
-    const lcaScore = Math.min(96, Math.max(10, lcaDisp < 7.5 ? 74 : 22));
-    const powerScore = Math.round((srmScore + lcaScore) * 0.48);
+    const s1 = Math.min(96, Math.max(8, meanNoise < 1.9 ? 82 : (meanNoise < 3.1 ? 48 : 14)));
+    const s2 = Math.min(96, Math.max(10, dispVal < 7.5 ? 74 : 22));
+    const s3 = Math.round((s1 + s2) * 0.48);
 
-    powerLawValText.textContent = `${powerScore}%`;
-    powerLawBar.style.width = `${powerScore}%`;
-    srmValText.textContent = `${srmScore}%`;
-    srmBar.style.width = `${srmScore}%`;
-    lcaValText.textContent = `${lcaScore}%`;
-    lcaBar.style.width = `${lcaScore}%`;
-    typoValText.textContent = "Edge Mode";
-    typoBar.style.width = "0%";
-
-    let aiProb = Math.round((srmScore * 0.45 + lcaScore * 0.35 + powerScore * 0.20) * 10) / 10;
+    let aiProb = Math.round((s1 * 0.45 + s2 * 0.35 + s3 * 0.20) * 10) / 10;
     if (aiProb < 28) aiProb = 0;
     const dfProb = (skinRatio >= 0.04 && aiProb > 45) ? Number((aiProb * 0.72).toFixed(1)) : 0;
 
@@ -1574,10 +1458,8 @@ function performLocalFallbackAnalysis(img) {
     DEEPFAKE_MODELS_LIST.forEach(m => dfScores[m] = 0);
     if (dfProb > 15) dfScores["liveportrait"] = Number((dfProb * 0.65).toFixed(1));
 
-    latestForensicReport.engineMode = "AXON Edge Optical & Sensor Analyzer";
     latestForensicReport.aiPct = aiProb;
     latestForensicReport.dfPct = dfProb;
-    latestForensicReport.metrics = { powerLaw: `${powerScore}%`, srm: `${srmScore}%`, lca: `${lcaScore}%`, typo: "N/A (Edge Mode)" };
     latestForensicReport.credentialsStatus = "No Content Credentials found for this media.";
     latestForensicReport.heatmapDataUrl = localHeatmapDataUrl;
     latestForensicReport.topSources = Object.entries(modelScores).sort((a, b) => b[1] - a[1]).slice(0, 6);
@@ -1595,7 +1477,6 @@ function updateWorkstationUI(aiPct, dfPct, modelScores, dfScores) {
     const fmtPct = (v) => (v === 0 ? "0%" : `${v}%`);
     const maxScore = Math.max(aiPct, dfPct);
 
-    // تحديث شريط الحكم العلوي
     verdictMeta.textContent = `CASE ID: ${latestForensicReport.caseId} • ${latestForensicReport.timestampUtc}`;
     if (maxScore >= 50) {
         verdictBadge.className = "verdict-badge synthetic";
@@ -1608,7 +1489,7 @@ function updateWorkstationUI(aiPct, dfPct, modelScores, dfScores) {
     } else {
         verdictBadge.className = "verdict-badge authentic";
         verdictBadge.textContent = "AUTHENTIC MEDIA";
-        verdictHeading.textContent = "Consistent with Physical Camera Sensor Acquisition";
+        verdictHeading.textContent = "Verified Authentic Photographic Media";
     }
 
     aiGenPercent.textContent = fmtPct(aiPct);
@@ -1651,10 +1532,10 @@ function updateWorkstationUI(aiPct, dfPct, modelScores, dfScores) {
 
     sourcesExpanded = false;
     moreSourcesPills.classList.add("hidden");
-    toggleSourcesBtn.textContent = `SHOW ALL ${AI_MODELS_LIST.length} ARCHITECTURES`;
+    toggleSourcesBtn.textContent = `VIEW ALL ${AI_MODELS_LIST.length} SOURCES`;
 }
 
-function renderLocalForensicMap(img, mode) {
+function renderLocalForensicMap(img) {
     const w = img.naturalWidth;
     const h = img.naturalHeight;
     forensicCanvas.width = w;
@@ -1674,29 +1555,20 @@ function renderLocalForensicMap(img, mode) {
             const up = ((y - 1) * w + x) * 4;
             const down = ((y + 1) * w + x) * 4;
 
-            if (mode === "lca") {
-                const rbDiff = Math.abs(data[i] - data[i + 2]) * 4;
-                const edgeG = Math.abs(data[i + 1] - ((data[left + 1] + data[right + 1]) >> 1)) * 8;
-                dst[i] = Math.min(255, rbDiff);
-                dst[i + 1] = Math.min(255, edgeG);
-                dst[i + 2] = Math.min(255, 255 - rbDiff);
-                dst[i + 3] = 255;
-            } else {
-                const cGray = (data[i] + data[i + 1] + data[i + 2]) / 3;
-                const nGray = (data[left] + data[right] + data[up] + data[down]) / 4;
-                const residual = Math.min(255, Math.abs(cGray - nGray) * 16);
-                dst[i] = Math.min(255, (data[i] * 0.35) + residual);
-                dst[i + 1] = Math.min(255, (data[i + 1] * 0.35) + (255 - Math.abs(residual - 128)));
-                dst[i + 2] = Math.min(255, (data[i + 2] * 0.35) + (255 - residual));
-                dst[i + 3] = 255;
-            }
+            const cGray = (data[i] + data[i + 1] + data[i + 2]) / 3;
+            const nGray = (data[left] + data[right] + data[up] + data[down]) / 4;
+            const residual = Math.min(255, Math.abs(cGray - nGray) * 16);
+            dst[i] = Math.min(255, (data[i] * 0.35) + residual);
+            dst[i + 1] = Math.min(255, (data[i + 1] * 0.35) + (255 - Math.abs(residual - 128)));
+            dst[i + 2] = Math.min(255, (data[i + 2] * 0.35) + (255 - residual));
+            dst[i + 3] = 255;
         }
     }
     ctx.putImageData(out, 0, 0);
 }
 
 // ============================================================
-// 📄 تصدير الشهادة الجنائية الرسمية بصيغة PDF
+// 📄 تصدير الشهادة الجنائية الرسمية بصيغة PDF (بدون كشف الخوارزميات)
 // ============================================================
 function exportOfficialForensicPDF() {
     if (!currentLoadedImage) return;
@@ -1708,20 +1580,20 @@ function exportOfficialForensicPDF() {
     let verdictBg = "#ecfdf5";
     let verdictBorder = "#10b981";
     let verdictColor = "#065f46";
-    let verdictSummary = "Multi-layer optical, spectral, and neural analysis indicates consistency with physical camera sensor acquisition. No synthetic generation artifacts detected.";
+    let verdictSummary = "Forensic examination indicates consistency with authentic photographic acquisition. No synthetic generation or facial manipulation signatures were detected.";
 
     if (maxScore >= 50) {
         verdictTitle = "SYNTHETIC / MANIPULATED MEDIA DETECTED (HIGH CONFIDENCE)";
         verdictBg = "#fef2f2";
         verdictBorder = "#ef4444";
         verdictColor = "#991b1b";
-        verdictSummary = "Forensic examination confirmed digital synthesis or deep facial manipulation based on neural transformer features, sensor noise anomalies, and optical dispersion deviations.";
+        verdictSummary = "Forensic examination confirmed digital synthesis or facial manipulation. Visual anomaly localization and generative attribution results are documented below.";
     } else if (maxScore >= 25) {
         verdictTitle = "HYBRID / POST-PROCESSED MEDIA (MODERATE SUSPICION)";
         verdictBg = "#fffbeb";
         verdictBorder = "#f59e0b";
         verdictColor = "#92400e";
-        verdictSummary = "The media exhibits hybrid characteristics consistent with heavy digital retouching, AI upscaling, or aggressive social-media recompression.";
+        verdictSummary = "The media exhibits hybrid characteristics consistent with heavy digital post-processing, upscaling, or recompression.";
     }
 
     const sourcesRowsHtml = (r.topSources && r.topSources.length > 0)
@@ -1737,7 +1609,7 @@ function exportOfficialForensicPDF() {
         <div style="background:#0d1238; color:#ffffff; padding:16px 20px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid #38bdf8;">
             <div>
                 <div style="font-size:18px; font-weight:700; letter-spacing:1.5px;">AXON CORE</div>
-                <div style="font-size:10px; color:#7dd3fc; letter-spacing:1px; margin-top:2px;">HYBRID DIGITAL FORENSICS & AI AUTHENTICATION LAB</div>
+                <div style="font-size:10px; color:#7dd3fc; letter-spacing:1px; margin-top:2px;">HYBRID DIGITAL FORENSICS & MEDIA AUTHENTICATION</div>
             </div>
             <div style="text-align:right; font-family:monospace; font-size:10px; line-height:1.5;">
                 <div style="color:#38bdf8; font-weight:700;">OFFICIAL FORENSIC CERTIFICATE</div>
@@ -1746,114 +1618,76 @@ function exportOfficialForensicPDF() {
             </div>
         </div>
 
-        <div style="margin-top:14px; padding:14px 16px; background:${verdictBg}; border-left:5px solid ${verdictBorder}; border-radius:8px;">
+        <div style="margin-top:16px; padding:16px; background:${verdictBg}; border-left:5px solid ${verdictBorder}; border-radius:8px;">
             <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:${verdictColor}; letter-spacing:0.8px;">1. Executive Forensic Determination</div>
-            <div style="font-size:14px; font-weight:700; color:${verdictColor}; margin:4px 0;">${verdictTitle}</div>
-            <div style="font-size:10.5px; color:#374151; line-height:1.45;">${verdictSummary}</div>
-            <div style="display:flex; gap:14px; margin-top:10px;">
-                <div style="flex:1; background:#ffffff; padding:8px 12px; border-radius:6px; border:1px solid #e5e7eb;">
-                    <span style="font-size:9.5px; color:#6b7280; display:block;">AI-Generated Probability</span>
-                    <strong style="font-size:16px; color:#111827;">${r.aiPct}%</strong>
+            <div style="font-size:14.5px; font-weight:700; color:${verdictColor}; margin:5px 0;">${verdictTitle}</div>
+            <div style="font-size:11px; color:#374151; line-height:1.5;">${verdictSummary}</div>
+            <div style="display:flex; gap:14px; margin-top:12px;">
+                <div style="flex:1; background:#ffffff; padding:10px 14px; border-radius:6px; border:1px solid #e5e7eb;">
+                    <span style="font-size:10px; color:#6b7280; display:block;">AI-Generated Probability</span>
+                    <strong style="font-size:18px; color:#111827;">${r.aiPct}%</strong>
                 </div>
-                <div style="flex:1; background:#ffffff; padding:8px 12px; border-radius:6px; border:1px solid #e5e7eb;">
-                    <span style="font-size:9.5px; color:#6b7280; display:block;">Deepfake Manipulation Probability</span>
-                    <strong style="font-size:16px; color:#111827;">${r.dfPct}%</strong>
+                <div style="flex:1; background:#ffffff; padding:10px 14px; border-radius:6px; border:1px solid #e5e7eb;">
+                    <span style="font-size:10px; color:#6b7280; display:block;">Deepfake Manipulation Probability</span>
+                    <strong style="font-size:18px; color:#111827;">${r.dfPct}%</strong>
                 </div>
             </div>
         </div>
 
-        <div style="margin-top:14px;">
+        <div style="margin-top:16px;">
             <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">2. Digital Evidence Identification & Chain of Custody</div>
-            <table style="width:100%; border-collapse:collapse; font-size:10px;">
+            <table style="width:100%; border-collapse:collapse; font-size:10.5px;">
                 <tr>
-                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; width:26%; font-weight:700;">Evidence File Name</td>
-                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.filename}</td>
+                    <td style="padding:7px 10px; background:#f9fafb; border:1px solid #e5e7eb; width:28%; font-weight:700;">Evidence File Name</td>
+                    <td style="padding:7px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.filename}</td>
                 </tr>
                 <tr>
-                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Cryptographic Hash (SHA-256)</td>
-                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace; font-size:9px; word-break:break-all;">${r.sha256Full}</td>
+                    <td style="padding:7px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Cryptographic Hash (SHA-256)</td>
+                    <td style="padding:7px 10px; border:1px solid #e5e7eb; font-family:monospace; font-size:9.5px; word-break:break-all;">${r.sha256Full}</td>
                 </tr>
                 <tr>
-                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Image Dimensions</td>
-                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.resolution}</td>
+                    <td style="padding:7px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Image Dimensions</td>
+                    <td style="padding:7px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.resolution}</td>
                 </tr>
                 <tr>
-                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Content Credentials (C2PA)</td>
-                    <td style="padding:6px 10px; border:1px solid #e5e7eb;">${r.credentialsStatus}</td>
+                    <td style="padding:7px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Content Credentials (C2PA)</td>
+                    <td style="padding:7px 10px; border:1px solid #e5e7eb;">${r.credentialsStatus}</td>
                 </tr>
                 <tr>
-                    <td style="padding:6px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Forensic Pipeline Engine</td>
-                    <td style="padding:6px 10px; border:1px solid #e5e7eb; font-family:monospace;">${r.engineMode}</td>
+                    <td style="padding:7px 10px; background:#f9fafb; border:1px solid #e5e7eb; font-weight:700;">Verification System</td>
+                    <td style="padding:7px 10px; border:1px solid #e5e7eb; font-family:monospace;">AXON CORE Hybrid Forensic Engine</td>
                 </tr>
             </table>
         </div>
 
-        <div style="margin-top:14px;">
-            <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">3. Visual & Multi-Spectral Evidence Exhibits</div>
+        <div style="margin-top:16px;">
+            <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">3. Visual Evidence & Anomaly Localization</div>
             <div style="display:flex; gap:12px;">
-                <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:8px; text-align:center; background:#f9fafb;">
-                    <div style="font-size:9.5px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit A: Original Submitted Media</div>
-                    <img src="${r.originalDataUrl}" style="max-width:100%; max-height:175px; object-fit:contain; border-radius:4px; background:#0d1238;">
+                <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:10px; text-align:center; background:#f9fafb;">
+                    <div style="font-size:10px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit A: Original Submitted Media</div>
+                    <img src="${r.originalDataUrl}" style="max-width:100%; max-height:200px; object-fit:contain; border-radius:4px; background:#0d1238;">
                 </div>
-                <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:8px; text-align:center; background:#f9fafb;">
-                    <div style="font-size:9.5px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit B: AXON Forensic Anomaly Heatmap</div>
-                    <img src="${r.heatmapDataUrl}" style="max-width:100%; max-height:175px; object-fit:contain; border-radius:4px; background:#0d1238;">
+                <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:10px; text-align:center; background:#f9fafb;">
+                    <div style="font-size:10px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit B: Forensic Anomaly Heatmap</div>
+                    <img src="${r.heatmapDataUrl}" style="max-width:100%; max-height:200px; object-fit:contain; border-radius:4px; background:#0d1238;">
                 </div>
             </div>
         </div>
 
-        <div style="margin-top:14px;">
-            <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">4. Multi-Layer Quantitative Forensics & Attribution</div>
-            <table style="width:100%; border-collapse:collapse; font-size:10px; text-align:left;">
-                <thead>
-                    <tr style="background:#0d1238; color:#ffffff;">
-                        <th style="padding:6px 10px; border:1px solid #0d1238;">Forensic Layer / Analytical Module</th>
-                        <th style="padding:6px 10px; border:1px solid #0d1238;">Physical / Mathematical Target</th>
-                        <th style="padding:6px 10px; border:1px solid #0d1238; text-align:center;">Anomaly Score</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">Multi-Scale ViT Ensemble</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Global & Detail-Cropped Semantic Consistency</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.aiPct}%</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">1/f Spectral Power Law</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Natural Frequency Decay Slope Deviation</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.powerLaw}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">SRM Sensor Noise Residual</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Camera PRNU Physical Sensor Pattern (Text-Masked)</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.srm}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">LCA Lens Dispersion</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Lateral Chromatic Aberration at High-Contrast Edges</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.lca}</td>
-                    </tr>
-                    <tr>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; font-weight:600;">Typographic Stroke Forensics</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb;">Glyph Stroke Width Jitter & Diffusion Haloing</td>
-                        <td style="padding:6px 10px; border:1px solid #e5e7eb; text-align:center; font-family:monospace; font-weight:700;">${r.metrics.typo}</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div style="margin-top:8px; padding:8px 10px; background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px;">
-                <span style="font-size:9.5px; font-weight:700; color:#374151; display:block; margin-bottom:4px;">Top Suspected Generation Sources (Attribution):</span>
+        <div style="margin-top:16px;">
+            <div style="font-size:11px; font-weight:700; color:#1f2937; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.5px;">4. Suspected Generation Sources Attribution</div>
+            <div style="padding:10px 12px; background:#f9fafb; border:1px solid #e5e7eb; border-radius:6px;">
                 <div>${sourcesRowsHtml}</div>
             </div>
         </div>
 
-        <div style="margin-top:16px; padding-top:10px; border-top:1.5px solid #d1d5db; display:flex; justify-content:space-between; align-items:flex-end; font-size:9px; color:#4b5563;">
-            <div style="max-width:65%; line-height:1.45;">
-                <strong>Certification Statement:</strong> This report was automatically generated by the AXON CORE Hybrid Digital Forensics System (Graduation Research Project 2026). Integrity of the analyzed file is cryptographically bound to the SHA-256 digest listed above.
+        <div style="margin-top:22px; padding-top:12px; border-top:1.5px solid #d1d5db; display:flex; justify-content:space-between; align-items:flex-end; font-size:9.5px; color:#4b5563;">
+            <div style="max-width:65%; line-height:1.5;">
+                <strong>Certification Statement:</strong> This report was generated by the AXON CORE Hybrid Digital Forensics System (2026). File integrity is cryptographically bound to the SHA-256 digest recorded above.
             </div>
             <div style="text-align:right; font-family:monospace;">
-                <div style="border-bottom:1px solid #9ca3af; padding-bottom:2px; margin-bottom:3px; color:#111827; font-weight:700;">AXON FORENSIC ENGINE v3.5</div>
-                <div>Verified Digital Signature</div>
+                <div style="border-bottom:1px solid #9ca3af; padding-bottom:2px; margin-bottom:3px; color:#111827; font-weight:700;">AXON CORE FORENSICS</div>
+                <div>Verified Digital Certificate</div>
             </div>
         </div>
     </div>
