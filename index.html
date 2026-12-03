@@ -11,7 +11,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            --bg-navy: #080c24;
+            --bg-navy: #06091b;
             --bg-surface: #0d1238;
             --bg-card: #121947;
             --bg-inset: #090e2b;
@@ -37,16 +37,17 @@
         }
 
         body {
-    font-family: var(--font-en), var(--font-ar);
-    background-color: #06091b;
-    background-image:
-        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
-        radial-gradient(ellipse 60% 40% at 85% 105%, rgba(37, 99, 235, 0.10), transparent),
-        linear-gradient(180deg, #06091b 0%, #090e2b 100%);
-    color: var(--text-primary);
-    min-height: 100vh;
-    overflow-x: hidden;
-}
+            font-family: var(--font-en), var(--font-ar);
+            background-color: #06091b;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
+                radial-gradient(ellipse 60% 40% at 85% 105%, rgba(37, 99, 235, 0.10), transparent),
+                linear-gradient(180deg, #06091b 0%, #090e2b 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
         .hidden { display: none !important; }
 
         /* ================= الشريط العلوي ================= */
@@ -175,7 +176,7 @@
             padding: 0 20px;
         }
 
-        /* ================= شاشة إدخال الأدلة (Intake Bay) ================= */
+        /* ================= شاشة إدخال الأدلة ================= */
         .intake-section {
             max-width: 860px;
             margin: 34px auto;
@@ -339,7 +340,6 @@
             background: rgba(56, 189, 248, 0.15);
         }
 
-        /* شريط المخرجات الأساسية (بدون كشف الخوارزميات) */
         .pipeline-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -467,7 +467,6 @@
             cursor: wait;
         }
 
-        /* شبكة العمودين */
         .workbench-grid {
             display: grid;
             grid-template-columns: 1.02fr 1.08fr;
@@ -502,7 +501,6 @@
             text-transform: uppercase;
         }
 
-        /* أزرار تبديل العرض البصري (تبويبان فقط) */
         .layer-switcher {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -639,7 +637,6 @@
             border-radius: 7px;
         }
 
-        /* ================= بطاقات القياس المزدوجة ================= */
         .dual-gauges {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -698,7 +695,6 @@
             transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s;
         }
 
-        /* ================= عزو المصادر بأشرطة أفقية ================= */
         .attribution-list {
             display: flex;
             flex-direction: column;
@@ -781,7 +777,6 @@
             background: rgba(56, 189, 248, 0.12);
         }
 
-        /* ================= سلسلة الحيازة SHA-256 ================= */
         .custody-terminal {
             background: #050817;
             border: 1px solid var(--border-subtle);
@@ -936,7 +931,6 @@
 
     <!-- ================= 2. مختبر عرض النتائج الجنائية ================= -->
     <section class="hidden" id="resultsLayout">
-        <!-- شريط الحكم التنفيذي العلوي -->
         <div class="verdict-banner">
             <div class="verdict-left">
                 <span class="verdict-badge" id="verdictBadge">ANALYZING</span>
@@ -958,7 +952,6 @@
         </div>
 
         <div class="workbench-grid">
-            <!-- العمود الأيسر: عارض الصورة والخريطة الحرارية -->
             <div>
                 <div class="panel-box">
                     <div class="panel-header">
@@ -994,7 +987,6 @@
                     </div>
                 </div>
 
-                <!-- بطاقة سلسلة الحيازة SHA-256 -->
                 <div class="panel-box">
                     <div class="panel-header">
                         <span class="panel-title">02 // Content Credentials & Chain of Custody</span>
@@ -1019,7 +1011,6 @@
                 </div>
             </div>
 
-            <!-- العمود الأيمن: النسب وعزو المصادر -->
             <div>
                 <div class="dual-gauges">
                     <div class="gauge-card">
@@ -1045,7 +1036,6 @@
                     </div>
                 </div>
 
-                <!-- عزو المصادر التوليدية -->
                 <div class="panel-box">
                     <div class="panel-header">
                         <span class="panel-title">03 // Generation Sources Attribution</span>
@@ -1107,7 +1097,6 @@ const DEEPFAKE_MODELS_LIST = [
     "liveportrait", "sadtalker", "aniportrait", "makeittalk", "dreamid", "personalive"
 ];
 
-// عناصر الواجهة
 const cloudStatusPill = document.getElementById("cloudStatusPill");
 const cloudStatusText = document.getElementById("cloudStatusText");
 const activeEngineBadge = document.getElementById("activeEngineBadge");
@@ -1157,15 +1146,24 @@ const copyHashBtn = document.getElementById("copyHashBtn");
 const downloadPdfBtn = document.getElementById("downloadPdfBtn");
 const downloadPdfBtnText = document.getElementById("downloadPdfBtnText");
 
-// الاتصال السحابي الحي
-async function initCloudConnection() {
+// إيقاظ السيرفر والاتصال التلقائي مع إعادة المحاولة
+async function initCloudConnection(retries = 3) {
     try {
+        fetch(HF_SPACE_URL, { mode: "no-cors" }).catch(() => {});
+        cloudStatusPill.className = "status-chip fallback";
+        cloudStatusText.textContent = "WAKING CLOUD...";
         gradioClient = await Client.connect(HF_SPACE_URL);
-        cloudStatusPill.classList.add("live");
+        cloudStatusPill.className = "status-chip live";
         cloudStatusText.textContent = "SYSTEM ONLINE";
+        return gradioClient;
     } catch (err) {
-        cloudStatusPill.classList.add("fallback");
-        cloudStatusText.textContent = "STANDBY MODE";
+        if (retries > 0) {
+            await new Promise(r => setTimeout(r, 3500));
+            return initCloudConnection(retries - 1);
+        }
+        cloudStatusPill.className = "status-chip fallback";
+        cloudStatusText.textContent = "OFFLINE BACKUP";
+        return null;
     }
 }
 initCloudConnection();
@@ -1221,7 +1219,6 @@ toggleSourcesBtn.addEventListener("click", () => {
     toggleSourcesBtn.textContent = sourcesExpanded ? "SHOW LESS" : `VIEW ALL ${AI_MODELS_LIST.length} SOURCES`;
 });
 
-// التبديل بين الصورة الأصلية والخريطة الحرارية
 let currentLoadedImage = null;
 const viewTabs = document.querySelectorAll(".view-tab");
 viewTabs.forEach(tab => {
@@ -1280,6 +1277,17 @@ async function handleSelectedFile(file) {
     loadAndAnalyzeImage(objectUrl, file, file.name, sha256Hex);
 }
 
+async function queryCloudServer(fileBlob) {
+    if (!gradioClient) {
+        gradioClient = await Client.connect(HF_SPACE_URL);
+    }
+    const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Cloud Timeout")), 65000)
+    );
+    const predictPromise = gradioClient.predict("/analyze_json", { image: fileBlob });
+    return await Promise.race([predictPromise, timeoutPromise]);
+}
+
 function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
     uploadHero.classList.add("hidden");
     resultsLayout.classList.remove("hidden");
@@ -1321,43 +1329,42 @@ function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
         forensicCanvas.classList.add("hidden");
 
         if (fileBlob) {
-            try {
-                scanMainMsg.textContent = "Running AXON Hybrid Forensic Engine...";
-                scanSubMsg.textContent = "Authenticating media integrity & source attribution";
+            for (let attempt = 1; attempt <= 2; attempt++) {
+                try {
+                    scanMainMsg.textContent = attempt === 1
+                        ? "Running AXON Cloud Forensic Engine..."
+                        : "Waking Cloud Engine (Cold-Start Retry)...";
+                    scanSubMsg.textContent = "Authenticating media integrity & source attribution";
 
-                if (!gradioClient) {
-                    gradioClient = await Client.connect(HF_SPACE_URL);
+                    const response = await queryCloudServer(fileBlob);
+                    const cloudData = response.data[0];
+
+                    if (cloudData && cloudData.status === "success") {
+                        applyCloudServerResults(cloudData);
+                        cloudStatusPill.className = "status-chip live";
+                        cloudStatusText.textContent = "SYSTEM ONLINE";
+                        activeEngineBadge.textContent = "AXON Cloud Core ✓";
+                        scanOverlay.classList.add("hidden");
+                        return;
+                    }
+                } catch (err) {
+                    gradioClient = null;
+                    if (attempt === 1) {
+                        await new Promise(r => setTimeout(r, 2500));
+                    }
                 }
-
-                const timeoutPromise = new Promise((_, reject) =>
-                    setTimeout(() => reject(new Error("Timeout")), 35000)
-                );
-
-                const predictPromise = gradioClient.predict("/analyze_json", { image: fileBlob });
-                const response = await Promise.race([predictPromise, timeoutPromise]);
-                const cloudData = response.data[0];
-
-                if (cloudData && cloudData.status === "success") {
-                    applyCloudServerResults(cloudData);
-                    cloudStatusPill.className = "status-chip live";
-                    cloudStatusText.textContent = "SYSTEM ONLINE";
-                    activeEngineBadge.textContent = "AXON Hybrid Core ✓";
-                    scanOverlay.classList.add("hidden");
-                    return;
-                }
-            } catch (err) {
-                cloudStatusPill.className = "status-chip fallback";
-                cloudStatusText.textContent = "STANDBY MODE";
             }
+            cloudStatusPill.className = "status-chip fallback";
+            cloudStatusText.textContent = "OFFLINE BACKUP";
         }
 
-        scanMainMsg.textContent = "Finalizing Forensic Inspection...";
-        scanSubMsg.textContent = "Evaluating media authenticity";
-        activeEngineBadge.textContent = "AXON Hybrid Core";
+        scanMainMsg.textContent = "Running Offline Backup Inspection...";
+        scanSubMsg.textContent = "Cloud server unreachable — using local safe mode";
+        activeEngineBadge.textContent = "Offline Safe Mode";
         setTimeout(() => {
             performLocalFallbackAnalysis(img);
             scanOverlay.classList.add("hidden");
-        }, 400);
+        }, 350);
     };
     img.src = src;
 }
@@ -1393,73 +1400,23 @@ function applyCloudServerResults(data) {
     updateWorkstationUI(aiPct, dfPct, modelScores, dfScores);
 }
 
+// وضع احتياطي آمن لا يعطي إنذاراً كاذباً على صور الكاميرا عند انقطاع السيرفر
 function performLocalFallbackAnalysis(img) {
-    const w = img.naturalWidth;
-    const h = img.naturalHeight;
-    const canvas = document.createElement("canvas");
-    const size = Math.min(w, h, 512);
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
+    const aiProb = 0;
+    const dfProb = 0;
 
-    ctx.drawImage(img, Math.floor((w - size) / 2), Math.floor((h - size) / 2), size, size, 0, 0, size, size);
-    const imgData = ctx.getImageData(0, 0, size, size).data;
-
-    let noiseSum = 0, edgeDiffRB = 0, edgeCount = 0, skinPixels = 0;
-    const totalPixels = size * size;
-    const gray = new Float32Array(totalPixels);
-
-    for (let i = 0; i < totalPixels; i++) {
-        const r = imgData[i * 4], g = imgData[i * 4 + 1], b = imgData[i * 4 + 2];
-        gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
-        const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
-        const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
-        if (gray[i] > 45 && cr >= 135 && cr <= 178 && cb >= 85 && cb <= 135) skinPixels++;
-    }
-
-    for (let y = 1; y < size - 1; y++) {
-        for (let x = 1; x < size - 1; x++) {
-            const idx = y * size + x;
-            const lap = Math.abs(4 * gray[idx] - gray[idx - 1] - gray[idx + 1] - gray[idx - size] - gray[idx + size]) / 4.0;
-            noiseSum += lap;
-            if (lap > 18) {
-                edgeCount++;
-                edgeDiffRB += Math.abs(imgData[idx * 4] - imgData[idx * 4 + 2]);
-            }
-        }
-    }
-
-    const meanNoise = noiseSum / totalPixels;
-    const dispVal = edgeCount > 50 ? (edgeDiffRB / edgeCount) : 12;
-    const skinRatio = skinPixels / totalPixels;
-
-    const s1 = Math.min(96, Math.max(8, meanNoise < 1.9 ? 82 : (meanNoise < 3.1 ? 48 : 14)));
-    const s2 = Math.min(96, Math.max(10, dispVal < 7.5 ? 74 : 22));
-    const s3 = Math.round((s1 + s2) * 0.48);
-
-    let aiProb = Math.round((s1 * 0.45 + s2 * 0.35 + s3 * 0.20) * 10) / 10;
-    if (aiProb < 28) aiProb = 0;
-    const dfProb = (skinRatio >= 0.04 && aiProb > 45) ? Number((aiProb * 0.72).toFixed(1)) : 0;
-
-    credentialsText.textContent = "No Content Credentials found for this media.";
+    credentialsText.textContent = "Offline Safe Mode — Reconnect Cloud Engine for Deep Inspection.";
 
     const modelScores = {};
     AI_MODELS_LIST.forEach(m => modelScores[m] = 0);
-    if (aiProb > 0) {
-        modelScores["flux2"] = Number((aiProb * 0.58).toFixed(1));
-        modelScores["ernie"] = Number((aiProb * 0.34).toFixed(1));
-        modelScores["gptimage2"] = Number((aiProb * 0.21).toFixed(1));
-    }
-
     const dfScores = {};
     DEEPFAKE_MODELS_LIST.forEach(m => dfScores[m] = 0);
-    if (dfProb > 15) dfScores["liveportrait"] = Number((dfProb * 0.65).toFixed(1));
 
     latestForensicReport.aiPct = aiProb;
     latestForensicReport.dfPct = dfProb;
-    latestForensicReport.credentialsStatus = "No Content Credentials found for this media.";
+    latestForensicReport.credentialsStatus = credentialsText.textContent;
     latestForensicReport.heatmapDataUrl = localHeatmapDataUrl;
-    latestForensicReport.topSources = Object.entries(modelScores).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    latestForensicReport.topSources = [];
 
     updateWorkstationUI(aiProb, dfProb, modelScores, dfScores);
 }
@@ -1564,9 +1521,6 @@ function renderLocalForensicMap(img) {
     ctx.putImageData(out, 0, 0);
 }
 
-// ============================================================
-// 📄 تصدير الشهادة الجنائية الرسمية بصيغة PDF (بدون كشف الخوارزميات)
-// ============================================================
 function exportOfficialForensicPDF() {
     if (!currentLoadedImage) return;
 
