@@ -851,7 +851,7 @@
     </a>
 
     <div class="telemetry-cluster">
-        <div class="status-chip" id="cloudStatusPill" title="اضغط لإعادة تنشيط الاتصال السحابي">
+        <div class="status-chip" id="cloudStatusPill" title="اضغط لإعادة الفحص الآن">
             <span class="pulse-dot"></span>
             <span class="chip-lbl" id="cloudStatusText">CONNECTING...</span>
         </div>
@@ -1063,14 +1063,14 @@
     </section>
 </main>
 
-<script type="module">
-import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
-
+<script>
 const HF_SPACE_URL = "https://tabiemedia99-ai-detector-pro.hf.space";
-let gradioClient = null;
+let serverOnline = false;
+let consecutivePingFailures = 0;
 let serverHeatmapDataUrl = null;
 let localHeatmapDataUrl = null;
 let fullSha256String = "";
+let lastUploadedFile = null;
 
 let latestForensicReport = {
     caseId: "AXON-2026-000000",
@@ -1152,39 +1152,47 @@ const copyHashBtn = document.getElementById("copyHashBtn");
 const downloadPdfBtn = document.getElementById("downloadPdfBtn");
 const downloadPdfBtnText = document.getElementById("downloadPdfBtnText");
 
-// إيقاظ السيرفر والاتصال التلقائي مع إعادة المحاولة
-async function initCloudConnection(retries = 3) {
+// فحص صحة السيرفر بصمت بدون أن يتأثر بتقطع الإنترنت اللحظي
+async function checkServerHealth(isInitial = false) {
     try {
-        fetch(HF_SPACE_URL, { mode: "no-cors" }).catch(() => {});
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 8000);
+        const res = await fetch(`${HF_SPACE_URL}/health`, {
+            method: "GET",
+            signal: controller.signal,
+            cache: "no-store"
+        });
+        clearTimeout(tid);
+        if (res.ok) {
+            serverOnline = true;
+            consecutivePingFailures = 0;
+            cloudStatusPill.className = "status-chip live";
+            cloudStatusText.textContent = "SYSTEM ONLINE";
+            return true;
+        }
+    } catch (_) {
+        // تجاهل التقطّع اللحظي
+    }
+
+    consecutivePingFailures++;
+    // لا نغيّر الشارة للبرتقالي إلا إذا فشل الاتصال 3 مرات متتالية (أكثر من دقيقة)
+    if (isInitial || consecutivePingFailures >= 3) {
+        serverOnline = false;
         cloudStatusPill.className = "status-chip fallback";
         cloudStatusText.textContent = "WAKING CLOUD...";
-        gradioClient = await Client.connect(HF_SPACE_URL);
-        cloudStatusPill.className = "status-chip live";
-        cloudStatusText.textContent = "SYSTEM ONLINE";
-        return gradioClient;
-    } catch (err) {
-        if (retries > 0) {
-            await new Promise(r => setTimeout(r, 3500));
-            return initCloudConnection(retries - 1);
-        }
-        cloudStatusPill.className = "status-chip fallback";
-        cloudStatusText.textContent = "OFFLINE BACKUP";
-        return null;
     }
+    return false;
 }
-initCloudConnection();
 
-// نبضة مستمرة كل 35 ثانية لإبقاء السيرفر نشطاً ومنع الشارة البرتقالية
-setInterval(() => {
-    fetch(HF_SPACE_URL + "/info", { mode: "no-cors" }).catch(() => {});
-    if (!gradioClient) {
-        initCloudConnection(1);
-    }
-}, 35000);
+checkServerHealth(true);
+setInterval(() => checkServerHealth(false), 25000);
 
 cloudStatusPill.addEventListener("click", () => {
-    gradioClient = null;
-    initCloudConnection(2);
+    if (lastUploadedFile) {
+        handleSelectedFile(lastUploadedFile);
+    } else {
+        checkServerHealth(true);
+    }
 });
 
 uriWrap.addEventListener("click", (e) => e.stopPropagation());
@@ -1269,8 +1277,7 @@ async function computeFileSHA256(arrayBuffer) {
     return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-function getNormalizedImageDataUrl(img) {
-    const maxDim = 900;
+function getNormalizedImageDataUrl(img, maxDim = 1024) {
     let w = img.naturalWidth;
     let h = img.naturalHeight;
     if (Math.max(w, h) > maxDim) {
@@ -1285,23 +1292,8 @@ function getNormalizedImageDataUrl(img) {
     return c.toDataURL("image/jpeg", 0.90);
 }
 
-async function createFastUploadBlob(img) {
-    const maxDim = 1024;
-    let w = img.naturalWidth;
-    let h = img.naturalHeight;
-    if (Math.max(w, h) > maxDim) {
-        const ratio = maxDim / Math.max(w, h);
-        w = Math.round(w * ratio);
-        h = Math.round(h * ratio);
-    }
-    const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
-    c.getContext("2d").drawImage(img, 0, 0, w, h);
-    return new Promise(resolve => c.toBlob(resolve, "image/jpeg", 0.92));
-}
-
 async function handleSelectedFile(file) {
+    lastUploadedFile = file;
     const arrayBuffer = await file.arrayBuffer();
     const sha256Hex = await computeFileSHA256(arrayBuffer);
     fullSha256String = sha256Hex;
@@ -1312,18 +1304,39 @@ async function handleSelectedFile(file) {
     loadAndAnalyzeImage(objectUrl, file, file.name, sha256Hex);
 }
 
-async function queryCloudServer(fileBlob) {
-    if (!gradioClient) {
-        gradioClient = await Client.connect(HF_SPACE_URL);
-    }
-    const optimizedBlob = currentLoadedImage ? await createFastUploadBlob(currentLoadedImage) : null;
-    const payloadBlob = optimizedBlob || fileBlob;
+// إرسال مباشر عبر REST POST مع إعادة محاولة تلقائية في حال تقطّع النت أو استيقاظ السيرفر
+async function postImageDirectToCloud(base64Payload) {
+    const maxAttempts = 3;
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+        try {
+            if (attempt > 1) {
+                scanMainMsg.textContent = `Reconnecting to Cloud Engine (Attempt ${attempt}/${maxAttempts})...`;
+                scanSubMsg.textContent = "Ensuring stable transmission";
+            }
+            const controller = new AbortController();
+            const tid = setTimeout(() => controller.abort(), 45000);
 
-    const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("Cloud Timeout")), 50000)
-    );
-    const predictPromise = gradioClient.predict("/analyze_json", { image: payloadBlob });
-    return await Promise.race([predictPromise, timeoutPromise]);
+            const res = await fetch(`${HF_SPACE_URL}/api/scan`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ image_base64: base64Payload }),
+                signal: controller.signal
+            });
+            clearTimeout(tid);
+
+            if (res.ok) {
+                const json = await res.json();
+                if (json && json.status === "success") {
+                    return json;
+                }
+            }
+        } catch (err) {
+            if (attempt < maxAttempts) {
+                await new Promise(r => setTimeout(r, 3000));
+            }
+        }
+    }
+    return null;
 }
 
 function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
@@ -1360,51 +1373,52 @@ function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
         latestForensicReport.filename = filename;
         latestForensicReport.sha256Full = sha256Hex || "Unavailable (Remote URI)";
         latestForensicReport.resolution = resString;
-        latestForensicReport.originalDataUrl = getNormalizedImageDataUrl(img);
+        const normalizedPayload = getNormalizedImageDataUrl(img, 1024);
+        latestForensicReport.originalDataUrl = normalizedPayload;
 
         renderLocalForensicMap(img);
         localHeatmapDataUrl = forensicCanvas.toDataURL("image/jpeg", 0.88);
         forensicCanvas.classList.add("hidden");
 
-        if (fileBlob) {
-            for (let attempt = 1; attempt <= 2; attempt++) {
-                try {
-                    scanMainMsg.textContent = attempt === 1
-                        ? "Running AXON Cloud Forensic Engine..."
-                        : "Waking Cloud Engine (Cold-Start Retry)...";
-                    scanSubMsg.textContent = "Authenticating media integrity & source attribution";
+        scanMainMsg.textContent = "Running AXON Cloud Forensic Engine...";
+        scanSubMsg.textContent = "Authenticating media integrity & source attribution";
 
-                    const response = await queryCloudServer(fileBlob);
-                    const cloudData = response.data[0];
-
-                    if (cloudData && cloudData.status === "success") {
-                        applyCloudServerResults(cloudData);
-                        cloudStatusPill.className = "status-chip live";
-                        cloudStatusText.textContent = "SYSTEM ONLINE";
-                        activeEngineBadge.textContent = "AXON Cloud Core ✓";
-                        scanOverlay.classList.add("hidden");
-                        return;
-                    }
-                } catch (err) {
-                    gradioClient = null;
-                    if (attempt === 1) {
-                        await new Promise(r => setTimeout(r, 2500));
-                    }
-                }
-            }
-            cloudStatusPill.className = "status-chip fallback";
-            cloudStatusText.textContent = "OFFLINE BACKUP";
+        const cloudData = await postImageDirectToCloud(normalizedPayload);
+        if (cloudData) {
+            applyCloudServerResults(cloudData);
+            serverOnline = true;
+            consecutivePingFailures = 0;
+            cloudStatusPill.className = "status-chip live";
+            cloudStatusText.textContent = "SYSTEM ONLINE";
+            activeEngineBadge.textContent = "AXON Cloud Direct ✓";
+            scanOverlay.classList.add("hidden");
+            return;
         }
 
-        scanMainMsg.textContent = "Running Offline Backup Inspection...";
-        scanSubMsg.textContent = "Cloud server unreachable — using local safe mode";
-        activeEngineBadge.textContent = "Offline Safe Mode";
-        setTimeout(() => {
-            performLocalFallbackAnalysis(img);
-            scanOverlay.classList.add("hidden");
-        }, 350);
+        // إذا انقطع الإنترنت تماماً، نعرض تنبيهاً واضحاً لإعادة المحاولة بدون إعطاء 0% وهمية
+        cloudStatusPill.className = "status-chip fallback";
+        cloudStatusText.textContent = "RETRY CONNECTION";
+        activeEngineBadge.textContent = "Connection Interrupted";
+        showConnectionRetryState();
+        scanOverlay.classList.add("hidden");
     };
     img.src = src;
+}
+
+function showConnectionRetryState() {
+    verdictMeta.textContent = `CASE ID: ${latestForensicReport.caseId} • NETWORK INTERRUPTED`;
+    verdictBadge.className = "verdict-badge hybrid";
+    verdictBadge.textContent = "NETWORK INTERRUPTED";
+    verdictHeading.textContent = "Internet Connection Dropped — Tap Status Badge Above to Re-Scan";
+
+    aiGenPercent.textContent = "—";
+    deepfakePercent.textContent = "—";
+    sourcesAiBadge.textContent = "—";
+    sourcesDeepfakeBadge.textContent = "—";
+
+    aiGenBar.style.width = "0%";
+    deepfakeBar.style.width = "0%";
+    credentialsText.textContent = "Unable to reach AXON Cloud due to unstable internet. Tap 'RETRY CONNECTION' at top-right to re-scan.";
 }
 
 function applyCloudServerResults(data) {
@@ -1436,27 +1450,6 @@ function applyCloudServerResults(data) {
     latestForensicReport.topSources = Object.entries(modelScores).sort((a, b) => b[1] - a[1]).slice(0, 6);
 
     updateWorkstationUI(aiPct, dfPct, modelScores, dfScores);
-}
-
-// وضع احتياطي آمن لا يعطي إنذاراً كاذباً عند انقطاع السيرفر
-function performLocalFallbackAnalysis(img) {
-    const aiProb = 0;
-    const dfProb = 0;
-
-    credentialsText.textContent = "Offline Safe Mode — Reconnect Cloud Engine for Deep Inspection.";
-
-    const modelScores = {};
-    AI_MODELS_LIST.forEach(m => modelScores[m] = 0);
-    const dfScores = {};
-    DEEPFAKE_MODELS_LIST.forEach(m => dfScores[m] = 0);
-
-    latestForensicReport.aiPct = aiProb;
-    latestForensicReport.dfPct = dfProb;
-    latestForensicReport.credentialsStatus = credentialsText.textContent;
-    latestForensicReport.heatmapDataUrl = localHeatmapDataUrl;
-    latestForensicReport.topSources = [];
-
-    updateWorkstationUI(aiProb, dfProb, modelScores, dfScores);
 }
 
 function getRiskColor(pct) {
