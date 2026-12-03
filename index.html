@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         :root {
             --bg-navy: #06091b;
@@ -55,7 +56,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            height: 66px;
+            height: 68px;
             background: rgba(13, 18, 56, 0.92);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-line);
@@ -74,9 +75,9 @@
         }
 
         .axon-emblem {
-            width: 48px;
-            height: 38px;
-            padding: 5px;
+            width: 58px;
+            height: 40px;
+            padding: 3px;
             border-radius: 10px;
             background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(59, 130, 246, 0.08));
             border: 1px solid rgba(56, 189, 248, 0.45);
@@ -138,9 +139,7 @@
             transition: opacity 0.2s;
         }
 
-        .status-chip:hover {
-            opacity: 0.85;
-        }
+        .status-chip:hover { opacity: 0.85; }
 
         .status-chip.live {
             color: #34d399;
@@ -333,9 +332,7 @@
             outline: none;
         }
 
-        .uri-input:focus {
-            border-color: var(--accent-cyan);
-        }
+        .uri-input:focus { border-color: var(--accent-cyan); }
 
         .uri-submit-btn {
             background: var(--bg-card);
@@ -350,9 +347,7 @@
             white-space: nowrap;
         }
 
-        .uri-submit-btn:hover {
-            background: rgba(56, 189, 248, 0.15);
-        }
+        .uri-submit-btn:hover { background: rgba(56, 189, 248, 0.15); }
 
         .pipeline-strip {
             display: grid;
@@ -637,9 +632,7 @@
             transition: all 0.2s;
         }
 
-        .add-specimen-btn:hover {
-            background: rgba(56, 189, 248, 0.14);
-        }
+        .add-specimen-btn:hover { background: rgba(56, 189, 248, 0.14); }
 
         .engine-chip {
             font-family: var(--font-mono);
@@ -787,9 +780,7 @@
             margin-top: 4px;
         }
 
-        .expand-btn:hover {
-            background: rgba(56, 189, 248, 0.12);
-        }
+        .expand-btn:hover { background: rgba(56, 189, 248, 0.12); }
 
         .custody-terminal {
             background: #050817;
@@ -1551,6 +1542,25 @@ function renderLocalForensicMap(img) {
     ctx.putImageData(out, 0, 0);
 }
 
+function generateQrCodeDataUrl(text) {
+    try {
+        if (!window.QRCode) return "";
+        const tempDiv = document.createElement("div");
+        new QRCode(tempDiv, {
+            text: text,
+            width: 82,
+            height: 82,
+            colorDark: "#0d1238",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+        const qrCanvas = tempDiv.querySelector("canvas");
+        return qrCanvas ? qrCanvas.toDataURL("image/png") : "";
+    } catch (_) {
+        return "";
+    }
+}
+
 function exportOfficialForensicPDF() {
     if (!currentLoadedImage) return;
 
@@ -1584,6 +1594,16 @@ function exportOfficialForensicPDF() {
             </span>
         `).join("")
         : "<span style='color:#6b7280; font-size:11px;'>No generative model signatures matched.</span>";
+
+    const qrDataUrl = generateQrCodeDataUrl(
+        `AXON CORE | CASE: ${r.caseId} | SHA256: ${r.sha256Full.slice(0, 20)} | https://cybermustafa.me`
+    );
+    const qrBlockHtml = qrDataUrl
+        ? `<div style="text-align:center; border:1px solid #d1d5db; padding:4px; border-radius:6px; background:#ffffff;">
+               <img src="${qrDataUrl}" style="width:68px; height:68px; display:block;">
+               <div style="font-size:7px; font-family:monospace; color:#374151; margin-top:2px;">VERIFY CASE</div>
+           </div>`
+        : "";
 
     const reportHtml = `
     <div style="width:210mm; min-height:296mm; padding:14mm 16mm; background:#ffffff; color:#111827; font-family:'Space Grotesk', Arial, sans-serif; box-sizing:border-box;">
@@ -1646,11 +1666,11 @@ function exportOfficialForensicPDF() {
             <div style="display:flex; gap:12px;">
                 <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:10px; text-align:center; background:#f9fafb;">
                     <div style="font-size:10px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit A: Original Submitted Media</div>
-                    <img src="${r.originalDataUrl}" style="max-width:100%; max-height:200px; object-fit:contain; border-radius:4px; background:#0d1238;">
+                    <img src="${r.originalDataUrl}" style="max-width:100%; max-height:190px; object-fit:contain; border-radius:4px; background:#0d1238;">
                 </div>
                 <div style="flex:1; border:1px solid #e5e7eb; border-radius:8px; padding:10px; text-align:center; background:#f9fafb;">
                     <div style="font-size:10px; font-weight:700; color:#374151; margin-bottom:6px;">Exhibit B: Forensic Anomaly Heatmap</div>
-                    <img src="${r.heatmapDataUrl}" style="max-width:100%; max-height:200px; object-fit:contain; border-radius:4px; background:#0d1238;">
+                    <img src="${r.heatmapDataUrl}" style="max-width:100%; max-height:190px; object-fit:contain; border-radius:4px; background:#0d1238;">
                 </div>
             </div>
         </div>
@@ -1662,13 +1682,14 @@ function exportOfficialForensicPDF() {
             </div>
         </div>
 
-        <div style="margin-top:22px; padding-top:12px; border-top:1.5px solid #d1d5db; display:flex; justify-content:space-between; align-items:flex-end; font-size:9.5px; color:#4b5563;">
-            <div style="max-width:65%; line-height:1.5;">
+        <div style="margin-top:20px; padding-top:12px; border-top:1.5px solid #d1d5db; display:flex; justify-content:space-between; align-items:center; font-size:9.5px; color:#4b5563; gap:12px;">
+            <div style="flex:1; line-height:1.5;">
                 <strong>Certification Statement:</strong> This report was generated by the AXON CORE Hybrid Digital Forensics System (2026). File integrity is cryptographically bound to the SHA-256 digest recorded above.
             </div>
+            ${qrBlockHtml}
             <div style="text-align:right; font-family:monospace;">
                 <div style="border-bottom:1px solid #9ca3af; padding-bottom:2px; margin-bottom:3px; color:#111827; font-weight:700;">AXON CORE FORENSICS</div>
-                <div>Verified Digital Certificate</div>
+                <div>https://cybermustafa.me</div>
             </div>
         </div>
     </div>
