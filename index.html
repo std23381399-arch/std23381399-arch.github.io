@@ -74,16 +74,24 @@
         }
 
         .axon-emblem {
-            width: 38px;
+            width: 48px;
             height: 38px;
+            padding: 5px;
             border-radius: 10px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(59, 130, 246, 0.1));
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(59, 130, 246, 0.08));
             border: 1px solid rgba(56, 189, 248, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--accent-cyan);
             box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+            overflow: hidden;
+        }
+
+        .axon-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
         }
 
         .brand-titles {
@@ -837,13 +845,6 @@
     <a href="index.html" class="brand-cluster">
         <div class="axon-emblem">
             <img src="axon-logo.png" alt="AXON CORE Logo" class="axon-logo-img">
-</div>
-                <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
-                <circle cx="12" cy="12" r="3"></circle>
-                <line x1="12" y1="2" x2="12" y2="9"></line>
-                <line x1="21" y1="17" x2="14.6" y2="13.5"></line>
-                <line x1="3" y1="17" x2="9.4" y2="13.5"></line>
-            </svg>
         </div>
         <div class="brand-titles">
             <span class="brand-name">AXON CORE</span>
@@ -1176,7 +1177,6 @@ async function checkServerHealth(isInitial = false) {
     }
 
     consecutivePingFailures++;
-    // لا نغيّر الشارة للبرتقالي إلا إذا فشل الاتصال 3 مرات متتالية (أكثر من دقيقة)
     if (isInitial || consecutivePingFailures >= 3) {
         serverOnline = false;
         cloudStatusPill.className = "status-chip fallback";
@@ -1278,7 +1278,7 @@ async function computeFileSHA256(arrayBuffer) {
     return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-function getNormalizedImageDataUrl(img, maxDim = 1024) {
+function getNormalizedImageDataUrl(img, maxDim = 800) {
     let w = img.naturalWidth;
     let h = img.naturalHeight;
     if (Math.max(w, h) > maxDim) {
@@ -1290,7 +1290,7 @@ function getNormalizedImageDataUrl(img, maxDim = 1024) {
     c.width = w;
     c.height = h;
     c.getContext("2d").drawImage(img, 0, 0, w, h);
-    return c.toDataURL("image/jpeg", 0.90);
+    return c.toDataURL("image/jpeg", 0.85);
 }
 
 async function handleSelectedFile(file) {
@@ -1305,7 +1305,6 @@ async function handleSelectedFile(file) {
     loadAndAnalyzeImage(objectUrl, file, file.name, sha256Hex);
 }
 
-// إرسال مباشر عبر REST POST مع إعادة محاولة تلقائية في حال تقطّع النت أو استيقاظ السيرفر
 async function postImageDirectToCloud(base64Payload) {
     const maxAttempts = 3;
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -1374,7 +1373,7 @@ function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
         latestForensicReport.filename = filename;
         latestForensicReport.sha256Full = sha256Hex || "Unavailable (Remote URI)";
         latestForensicReport.resolution = resString;
-        const normalizedPayload = getNormalizedImageDataUrl(img, 1024);
+        const normalizedPayload = getNormalizedImageDataUrl(img, 800);
         latestForensicReport.originalDataUrl = normalizedPayload;
 
         renderLocalForensicMap(img);
@@ -1396,7 +1395,6 @@ function loadAndAnalyzeImage(src, fileBlob, filename, sha256Hex) {
             return;
         }
 
-        // إذا انقطع الإنترنت تماماً، نعرض تنبيهاً واضحاً لإعادة المحاولة بدون إعطاء 0% وهمية
         cloudStatusPill.className = "status-chip fallback";
         cloudStatusText.textContent = "RETRY CONNECTION";
         activeEngineBadge.textContent = "Connection Interrupted";
