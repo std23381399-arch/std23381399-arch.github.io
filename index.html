@@ -126,6 +126,12 @@
             background: var(--bg-inset);
             color: var(--text-secondary);
             border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .status-chip:hover {
+            opacity: 0.85;
         }
 
         .status-chip.live {
@@ -845,7 +851,7 @@
     </a>
 
     <div class="telemetry-cluster">
-        <div class="status-chip" id="cloudStatusPill">
+        <div class="status-chip" id="cloudStatusPill" title="اضغط لإعادة تنشيط الاتصال السحابي">
             <span class="pulse-dot"></span>
             <span class="chip-lbl" id="cloudStatusText">CONNECTING...</span>
         </div>
@@ -1168,6 +1174,19 @@ async function initCloudConnection(retries = 3) {
 }
 initCloudConnection();
 
+// نبضة مستمرة كل 35 ثانية لإبقاء السيرفر نشطاً ومنع الشارة البرتقالية
+setInterval(() => {
+    fetch(HF_SPACE_URL + "/info", { mode: "no-cors" }).catch(() => {});
+    if (!gradioClient) {
+        initCloudConnection(1);
+    }
+}, 35000);
+
+cloudStatusPill.addEventListener("click", () => {
+    gradioClient = null;
+    initCloudConnection(2);
+});
+
 uriWrap.addEventListener("click", (e) => e.stopPropagation());
 
 submitUrlBtn.addEventListener("click", async (e) => {
@@ -1266,6 +1285,22 @@ function getNormalizedImageDataUrl(img) {
     return c.toDataURL("image/jpeg", 0.90);
 }
 
+async function createFastUploadBlob(img) {
+    const maxDim = 1024;
+    let w = img.naturalWidth;
+    let h = img.naturalHeight;
+    if (Math.max(w, h) > maxDim) {
+        const ratio = maxDim / Math.max(w, h);
+        w = Math.round(w * ratio);
+        h = Math.round(h * ratio);
+    }
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    c.getContext("2d").drawImage(img, 0, 0, w, h);
+    return new Promise(resolve => c.toBlob(resolve, "image/jpeg", 0.92));
+}
+
 async function handleSelectedFile(file) {
     const arrayBuffer = await file.arrayBuffer();
     const sha256Hex = await computeFileSHA256(arrayBuffer);
@@ -1281,10 +1316,13 @@ async function queryCloudServer(fileBlob) {
     if (!gradioClient) {
         gradioClient = await Client.connect(HF_SPACE_URL);
     }
+    const optimizedBlob = currentLoadedImage ? await createFastUploadBlob(currentLoadedImage) : null;
+    const payloadBlob = optimizedBlob || fileBlob;
+
     const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error("Cloud Timeout")), 65000)
+        setTimeout(() => reject(new Error("Cloud Timeout")), 50000)
     );
-    const predictPromise = gradioClient.predict("/analyze_json", { image: fileBlob });
+    const predictPromise = gradioClient.predict("/analyze_json", { image: payloadBlob });
     return await Promise.race([predictPromise, timeoutPromise]);
 }
 
@@ -1400,7 +1438,7 @@ function applyCloudServerResults(data) {
     updateWorkstationUI(aiPct, dfPct, modelScores, dfScores);
 }
 
-// وضع احتياطي آمن لا يعطي إنذاراً كاذباً على صور الكاميرا عند انقطاع السيرفر
+// وضع احتياطي آمن لا يعطي إنذاراً كاذباً عند انقطاع السيرفر
 function performLocalFallbackAnalysis(img) {
     const aiProb = 0;
     const dfProb = 0;
